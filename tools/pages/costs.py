@@ -459,3 +459,26 @@ def merc_upgrade():
     align = [(u, row[0][1]) for u, row in res['align']]
     assert all(len(row) == 1 for _, row in res['align'])
     return {'text': res['text'], 'icon': res['icon'], 'tiers': [{'t': t, 'rows': rows} for t, rows in sorted(tiers.items())], 'align': align}
+
+
+def merc_texts():
+    """the game's strings of the Mercenary Upgrades and the numbers of the Research budget lines of the Mercenary contracts, read from the classes' source (the folder of the Allegiance upgrade classes)"""
+    base = os.path.join(SCRIPTS, '§!%3F§')
+    rd = lambda f: open(os.path.join(base, f), encoding='utf8').read()
+    one = lambda pat, t: re.search(pat, t).group(1)
+    mu = rd('§;=§.as')
+    adj = re.search(r'new Array\(_\("Neutral"\),_\("Good"\),_\("Evil"\)', open(os.path.join(SCRIPTS, '§-D§.as'), encoding='utf8').read())
+    assert adj
+    out = {'name': one(r'_\("(Mercenary Upgrade %0)"', mu), 'tier': one(r'_\("(You can purchase a tier %0 upgrade from any faction for an increased price\.)"', mu),
+           'dragon': one(r'_\("(You can also purchase one dragon upgrade with this upgrade slot\.)"', mu), 'mad': one(r'_\("(You can also purchase one MAD upgrade with this upgrade slot\.)"', mu),
+           'align_name': one(r'_\("(Mercenary Alignment Upgrade)"', mu), 'align': one(r'_\("(You can purchase any upgrade from any %0 faction for an increased price\.)"', mu)}
+    first, fourth, magic, sorcery = rd('§6!+§.as'), rd('§,%22-§.as'), rd('§;!D§.as'), rd('§7c§.as')
+    num = lambda t: int(one(r'function §,!G§\(\) : Number\s*\{\s*return (\d+);', t))
+    out['budget_first'], out['budget_fourth'] = num(first), num(fourth)
+    out['budget_each'] = one(r'_\("(Increase Research budget in each branch by \+%0\.)"', first)
+    assert out['budget_each'] == one(r'_\("(Increase Research budget in each branch by \+%0\.)"', fourth)
+    pat = r'Math\.min\((\d+),(\d+) \+ (\d+) \* Math\.pow\([^;]*,([\d.]+)\)\)'
+    out['budget_spell'] = tuple(float(x) if '.' in x else int(x) for x in re.search(pat, magic).groups())
+    assert re.search(pat, sorcery) and re.search(pat, sorcery).groups() == re.search(pat, magic).groups()
+    out['budget_spell_text'] = one(r'_\("(Increase Research budget based on the activity time of the selected spell in its respective branch\.) \(\+%0\)"', magic)
+    return out

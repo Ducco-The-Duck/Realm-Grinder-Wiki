@@ -244,6 +244,7 @@
     tip.className='upg'; tip.textContent='';
     tip.appendChild(ce('b','t',it.n));
     var ct=upgCostText(it, ASC, COINS); if(ct) tip.appendChild(ce('div','cost',ct));      // right below the name, faded
+    if(it.cx){ tip.appendChild(ce('div','cost','Cost:')); it.cx.forEach(function(x){ tip.appendChild(ce('div','cost',x[0]+': '+cnum(x[1])+' Faction Coins')); }); }      // several costs, one to a line (the Mercenary Upgrades)
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
     if(!plain && it.mu) tip.appendChild(ce('div','more',it.mu.note));
@@ -263,6 +264,7 @@
     tip.appendChild(ce('span','lbl','What it does'));
     var noted=false;
     it.d.forEach(function(p){
+      if(p.a && p.a.indexOf(ASC)<0) return;      // a line the game shows at some Ascensions only
       var e=ce('p',null,p.t);
       if(p.s && ASC>=p.s && !(p.np && ASC>=4)){ e.appendChild(document.createTextNode(' ')); e.appendChild(ce('span','mark',upgAs(ASC-p.s+1))); }
       tip.appendChild(e);
@@ -308,16 +310,19 @@
     });
     more.classList.add('open'); document.getElementById('moreclose').focus();
   }
-  function upgMercCosts(it, coins){      // the window of the Mercenary Upgrade and of the spell contracts: Faction Coin costs in sections (it.mu = {title, intro, sections: [{h, head, rows, foot}]}; a number in a row is a cost)
+  function upgMercCosts(it, asc, coins){      // the window of the Mercenary Upgrade and of the spell contracts: sections with objects (items) or a table (head, rows); it.mu = {title, intro, sections: [{h, note, items, head, rows}]}
     var mu=it.mu, more=document.getElementById('more'), body=document.getElementById('morebody'); document.getElementById('moretitle').textContent=mu.title; body.textContent='';
     body.appendChild(ce('div','muintro',mu.intro));
     mu.sections.forEach(function(s){
-      var blk=ce('div','mutier'), tab=ce('table','mutab'), hd=ce('tr');
-      blk.appendChild(ce('b',null,s.h));
-      s.head.forEach(function(h){ hd.appendChild(ce('th',null,h)); }); tab.appendChild(hd);
-      s.rows.forEach(function(r){ var row=ce('tr'); r.forEach(function(v){ row.appendChild(ce('td',null,typeof v==='number' ? cnum(v) : v)); }); tab.appendChild(row); });
-      blk.appendChild(tab);
-      if(s.foot) blk.appendChild(ce('div','more',s.foot));
+      var blk=ce('div','bonus');
+      if(s.note) blk.appendChild(ce('div','more',s.note));
+      if(s.h) blk.appendChild(ce('b','muh',s.h));
+      if(s.items){ var row=ce('div','muitems'); s.items.forEach(function(x){ row.appendChild(upgItemCell(x,asc,coins,true)); }); blk.appendChild(row); }
+      if(s.head){
+        var tab=ce('table','mutab'), hd=ce('tr'); s.head.forEach(function(h){ hd.appendChild(ce('th',null,h)); }); tab.appendChild(hd);
+        s.rows.forEach(function(r){ var tr=ce('tr'); r.forEach(function(v){ tr.appendChild(ce('td',null,typeof v==='number' ? cnum(v) : v)); }); tab.appendChild(tr); });
+        blk.appendChild(tab);
+      }
       body.appendChild(blk);
     });
     more.classList.add('open'); document.getElementById('moreclose').focus();
@@ -394,7 +399,7 @@
     if(plain) return b;
     var group = it.cb ? ['Legacy Combos',it.cb] : it.bl ? ['Bloodlines',it.bl] : it.lg ? ['Lineages',it.lg] : it.st ? ['Artifact Sets',it.st] : null;
     if(it.lp) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); upgPerks(it,asc,null,coins); });
-    else if(it.mu) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); upgMercCosts(it,coins); });
+    else if(it.mu) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); upgMercCosts(it,asc,coins); });
     else if(group) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); openUpgGroup(group[0], group[1], asc, coins); });
     return b;
   }

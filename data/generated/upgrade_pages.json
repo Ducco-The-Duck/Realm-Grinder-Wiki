@@ -14656,6 +14656,11 @@
 "text": "When a mercenary crosses your path, there's only one thing that can save your life: offer him more money than he can get by killing you. If you gain the favor of the mercenaries, you will be able to combine the power of all races at once.",
 "formulas": [],
 "s": null
+},
+{
+"text": "Ascension 3: Increase Research budget in each branch by +500.",
+"formulas": [],
+"s": null
 }
 ],
 "sources": [],
@@ -14703,7 +14708,24 @@
 {
 "text": "You can purchase a spell from any faction. You will not be able to change it during the current Era.",
 "formulas": [],
-"s": 3
+"s": null
+},
+{
+"text": "Ascension 3: Increase Research budget based on the activity time of the selected spell in its respective branch.",
+"formulas": [
+{
+"latex": "v = \\min\\left(5000,\\; 1000 + 5 \\cdot T^{0.5}\\right)",
+"vars": [
+{
+"symbol": "T",
+"text": "Activity time of the selected spell (seconds)"
+}
+],
+"label": "Research budget",
+"shown": true
+}
+],
+"s": null
 }
 ],
 "sources": [
@@ -14742,29 +14764,21 @@
 "intro": "The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.",
 "sections": [
 {
-"h": "Mercenary Magic Contract",
 "head": [
+"Contract",
 "Faction spell",
 "Dragon spell",
 "Astral spell"
 ],
 "rows": [
 [
+"Magic Contract",
 5000.0,
 10000.0,
 1e+30
-]
-]
-},
-{
-"h": "Mercenary Sorcery Contract",
-"head": [
-"Faction spell",
-"Dragon spell",
-"Astral spell"
 ],
-"rows": [
 [
+"Sorcery Contract",
 250000.0,
 1000000.0,
 1e+38
@@ -15062,7 +15076,24 @@
 {
 "text": "You can purchase a spell from any faction. You will not be able to change it during the current Era.",
 "formulas": [],
-"s": 3
+"s": null
+},
+{
+"text": "Ascension 3: Increase Research budget based on the activity time of the selected spell in its respective branch.",
+"formulas": [
+{
+"latex": "v = \\min\\left(5000,\\; 1000 + 5 \\cdot T^{0.5}\\right)",
+"vars": [
+{
+"symbol": "T",
+"text": "Activity time of the selected spell (seconds)"
+}
+],
+"label": "Research budget",
+"shown": true
+}
+],
+"s": null
 }
 ],
 "sources": [
@@ -15101,29 +15132,21 @@
 "intro": "The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.",
 "sections": [
 {
-"h": "Mercenary Magic Contract",
 "head": [
+"Contract",
 "Faction spell",
 "Dragon spell",
 "Astral spell"
 ],
 "rows": [
 [
+"Magic Contract",
 5000.0,
 10000.0,
 1e+30
-]
-]
-},
-{
-"h": "Mercenary Sorcery Contract",
-"head": [
-"Faction spell",
-"Dragon spell",
-"Astral spell"
 ],
-"rows": [
 [
+"Sorcery Contract",
 250000.0,
 1000000.0,
 1e+38
@@ -15145,6 +15168,11 @@
 "description": [
 {
 "text": "Unlock Tier 4 upgrades.",
+"formulas": [],
+"s": null
+},
+{
+"text": "Ascension 3: Increase Research budget in each branch by +1000.",
 "formulas": [],
 "s": null
 }
@@ -26944,144 +26972,798 @@
 "sections": [
 {
 "h": "Tier 1 upgrades",
-"head": [
-"Mercenary Upgrade",
+"items": [
+{
+"name": "Mercenary Upgrade 1",
+"icon": "MercenaryUpgrade1",
+"description": [
+{
+"text": "You can purchase a tier 1 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary First Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
 "Faction upgrade",
+1000.0
+],
+[
 "Dragon upgrade",
-"Astral upgrade"
+1000000.0
 ],
-"rows": [
 [
-"1",
-1000.0,
-1000000.0,
+"Astral upgrade",
 1e+33
+]
+]
+},
+{
+"name": "Mercenary Upgrade 2",
+"icon": "MercenaryUpgrade2",
+"description": [
+{
+"text": "You can purchase a tier 1 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary First Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+5000.0
 ],
 [
-"2",
-5000.0,
-100000000.0,
+"Dragon upgrade",
+100000000.0
+],
+[
+"Astral upgrade",
 1e+36
+]
+]
+},
+{
+"name": "Mercenary Upgrade 3",
+"icon": "MercenaryUpgrade3",
+"description": [
+{
+"text": "You can purchase a tier 1 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary First Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+15000.0
 ],
 [
-"3",
-15000.0,
-10000000000.0,
+"Dragon upgrade",
+10000000000.0
+],
+[
+"Astral upgrade",
 1e+39
+]
+]
+},
+{
+"name": "Mercenary Upgrade 4",
+"icon": "MercenaryUpgrade4",
+"description": [
+{
+"text": "You can purchase a tier 1 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+},
+{
+"text": "You can also purchase one dragon upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+1
+]
+},
+{
+"text": "You can also purchase one MAD upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+3
+]
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary First Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+32000.0
 ],
 [
-"4",
-32000.0,
-1000000000000.0,
+"Dragon upgrade",
+1000000000000.0
+],
+[
+"Astral upgrade",
 1e+42
 ]
+]
+}
 ]
 },
 {
 "h": "Tier 2 upgrades",
-"head": [
-"Mercenary Upgrade",
+"items": [
+{
+"name": "Mercenary Upgrade 5",
+"icon": "MercenaryUpgrade5",
+"description": [
+{
+"text": "You can purchase a tier 2 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Second Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
 "Faction upgrade",
+8000.0
+],
+[
 "Dragon upgrade",
-"Astral upgrade"
+1000000.0
 ],
-"rows": [
 [
-"5",
-8000.0,
-1000000.0,
+"Astral upgrade",
 1e+33
+]
+]
+},
+{
+"name": "Mercenary Upgrade 6",
+"icon": "MercenaryUpgrade6",
+"description": [
+{
+"text": "You can purchase a tier 2 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Second Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+45000.0
 ],
 [
-"6",
-45000.0,
-100000000.0,
+"Dragon upgrade",
+100000000.0
+],
+[
+"Astral upgrade",
 1e+36
+]
+]
+},
+{
+"name": "Mercenary Upgrade 7",
+"icon": "MercenaryUpgrade7",
+"description": [
+{
+"text": "You can purchase a tier 2 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Second Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+124000.0
 ],
 [
-"7",
-124000.0,
-10000000000.0,
+"Dragon upgrade",
+10000000000.0
+],
+[
+"Astral upgrade",
 1e+39
+]
+]
+},
+{
+"name": "Mercenary Upgrade 8",
+"icon": "MercenaryUpgrade8",
+"description": [
+{
+"text": "You can purchase a tier 2 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+},
+{
+"text": "You can also purchase one dragon upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+1
+]
+},
+{
+"text": "You can also purchase one MAD upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+3
+]
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Second Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+256000.0
 ],
 [
-"8",
-256000.0,
-1000000000000.0,
+"Dragon upgrade",
+1000000000000.0
+],
+[
+"Astral upgrade",
 1e+42
 ]
+]
+}
 ]
 },
 {
 "h": "Tier 3 upgrades",
-"head": [
-"Mercenary Upgrade",
+"items": [
+{
+"name": "Mercenary Upgrade 9",
+"icon": "MercenaryUpgrade9",
+"description": [
+{
+"text": "You can purchase a tier 3 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
 "Faction upgrade",
+27000.0
+],
+[
 "Dragon upgrade",
-"Astral upgrade"
+1000000.0
 ],
-"rows": [
 [
-"9",
-27000.0,
-1000000.0,
+"Astral upgrade",
 1e+33
-],
-[
-"10",
-152000.0,
-100000000.0,
-1e+36
-],
-[
-"11",
-420000.0,
-10000000000.0,
-1e+39
-],
-[
-"12",
-864000.0,
-1000000000000.0,
-1e+42
 ]
 ]
 },
 {
-"h": "Tier 4 upgrades",
-"head": [
-"Mercenary Upgrade",
+"name": "Mercenary Upgrade 10",
+"icon": "MercenaryUpgrade10",
+"description": [
+{
+"text": "You can purchase a tier 3 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
 "Faction upgrade",
+152000.0
+],
+[
 "Dragon upgrade",
-"Astral upgrade"
-],
-"rows": [
-[
-"13",
-64000.0,
-1000000.0,
-1e+33
+100000000.0
 ],
 [
-"14",
-362000.0,
-100000000.0,
+"Astral upgrade",
 1e+36
+]
+]
+},
+{
+"name": "Mercenary Upgrade 11",
+"icon": "MercenaryUpgrade11",
+"description": [
+{
+"text": "You can purchase a tier 3 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+420000.0
 ],
 [
-"15",
-997000.0,
-10000000000.0,
+"Dragon upgrade",
+10000000000.0
+],
+[
+"Astral upgrade",
 1e+39
+]
+]
+},
+{
+"name": "Mercenary Upgrade 12",
+"icon": "MercenaryUpgrade12",
+"description": [
+{
+"text": "You can purchase a tier 3 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+},
+{
+"text": "You can also purchase one dragon upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+1
+]
+},
+{
+"text": "You can also purchase one MAD upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+3
+]
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"asc_not": [
+2,
+4
+],
+"cx": [
+[
+"Faction upgrade",
+864000.0
 ],
 [
-"16",
-2048000.0,
-1000000000000.0,
+"Dragon upgrade",
+1000000000000.0
+],
+[
+"Astral upgrade",
 1e+42
 ]
+]
+}
+]
+},
+{
+"h": "Round Table and Dark Covenant",
+"note": "Only available in Ascension 1",
+"items": [
+{
+"name": "Mercenary Alignment Upgrade",
+"icon": "MercenaryUpgrade13_Good",
+"description": [
+{
+"text": "You can purchase any upgrade from any Good faction for an increased price.",
+"formulas": [],
+"s": null
+}
 ],
-"foot": "Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction (your alignment), for 1,000, 8,000 or 27,000 Faction Coins."
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+},
+{
+"kind": "Upgrade",
+"name": "Round Table"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 1,
+"asc_max": 2,
+"cx": [
+[
+"Tier 1 upgrade",
+1000.0
+],
+[
+"Tier 2 upgrade",
+8000.0
+],
+[
+"Tier 3 upgrade",
+27000.0
+]
+]
+},
+{
+"name": "Mercenary Alignment Upgrade",
+"icon": "MercenaryUpgrade13_Evil",
+"description": [
+{
+"text": "You can purchase any upgrade from any Evil faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+},
+{
+"kind": "Upgrade",
+"name": "Dark Covenant"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 1,
+"asc_max": 2,
+"cx": [
+[
+"Tier 1 upgrade",
+1000.0
+],
+[
+"Tier 2 upgrade",
+8000.0
+],
+[
+"Tier 3 upgrade",
+27000.0
+]
+]
+}
+]
+},
+{
+"h": "Tier 4 upgrades",
+"note": "Only available in Ascension 3",
+"items": [
+{
+"name": "Mercenary Upgrade 13",
+"icon": "MercenaryUpgrade13",
+"description": [
+{
+"text": "You can purchase a tier 4 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Fourth Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": 4,
+"cx": [
+[
+"Faction upgrade",
+64000.0
+],
+[
+"Dragon upgrade",
+1000000.0
+],
+[
+"Astral upgrade",
+1e+33
+]
+]
+},
+{
+"name": "Mercenary Upgrade 14",
+"icon": "MercenaryUpgrade14",
+"description": [
+{
+"text": "You can purchase a tier 4 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Fourth Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": 4,
+"cx": [
+[
+"Faction upgrade",
+362000.0
+],
+[
+"Dragon upgrade",
+100000000.0
+],
+[
+"Astral upgrade",
+1e+36
+]
+]
+},
+{
+"name": "Mercenary Upgrade 15",
+"icon": "MercenaryUpgrade15",
+"description": [
+{
+"text": "You can purchase a tier 4 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Fourth Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": 4,
+"cx": [
+[
+"Faction upgrade",
+997000.0
+],
+[
+"Dragon upgrade",
+10000000000.0
+],
+[
+"Astral upgrade",
+1e+39
+]
+]
+},
+{
+"name": "Mercenary Upgrade 16",
+"icon": "MercenaryUpgrade16",
+"description": [
+{
+"text": "You can purchase a tier 4 upgrade from any faction for an increased price.",
+"formulas": [],
+"s": null
+},
+{
+"text": "You can also purchase one dragon upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+1
+]
+},
+{
+"text": "You can also purchase one MAD upgrade with this upgrade slot.",
+"formulas": [],
+"s": null,
+"a": [
+3
+]
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Fourth Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": 4,
+"cx": [
+[
+"Faction upgrade",
+2048000.0
+],
+[
+"Dragon upgrade",
+1000000000000.0
+],
+[
+"Astral upgrade",
+1e+42
+]
+]
+}
+]
 }
 ]
 },
@@ -30511,17 +31193,17 @@
 "id": 514,
 "description": [
 {
-"text": "Select one additional upgrade from any of the Good factions.",
-"formulas": [],
-"s": null
-},
-{
 "text": "Upgrade Tax Collection spell to Share Benefits: Increase the production of all buildings and Faction Coin find chance based on this spell tier level for 20 seconds. Can be cast up to 36 tiers.",
 "formulas": [],
 "s": null
 },
 {
 "text": "Also produce Tax Collection casts per second based on Maximum Mana, Tax Collection worth and triggered Tax Collections.",
+"formulas": [],
+"s": null
+},
+{
+"text": "Ascension 1: Select one additional upgrade from any of the Good factions.",
 "formulas": [],
 "s": null
 }
@@ -30550,12 +31232,12 @@
 "id": 515,
 "description": [
 {
-"text": "Select one additional upgrade from any of the Evil factions.",
+"text": "Upgrade Tax Collection spell to Reap Interests: Additional casts of Reap Interests increase its seconds worth of production.",
 "formulas": [],
 "s": null
 },
 {
-"text": "Upgrade Tax Collection spell to Reap Interests: Additional casts of Reap Interests increase its seconds worth of production.",
+"text": "Ascension 1: Select one additional upgrade from any of the Evil factions.",
 "formulas": [],
 "s": null
 }

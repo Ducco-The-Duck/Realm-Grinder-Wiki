@@ -942,34 +942,67 @@ for items_ in by_cat.values():
                 or any('Dragon as your prestige faction' in c_ for c_ in u['conditions']):
             if (u['asc_min'] or 0) < 1: u['asc_min'] = 1
 
-# the Mercenary Upgrades (the game makes 16 of one class): one object stands for all of them, with a window with the Faction Coins each of the 16 takes (run in the
-# engine); the two spell contracts (a spell of any faction) have a window of their own, and sit with it in the row of the contract they need
+# the Mercenary Upgrades (the game makes 16 of one class): one object stands for all of them; its window shows the 16 as objects, in sections, each with the three Faction
+# Coin costs (run in the engine). The two spell contracts (a spell of any faction) have a window with a table of their costs, and sit in the row of the contract they need
 import costs as _costs
 _mu = _costs.merc_upgrade()
 _spell = _costs.merc_spell_costs()
+_tx = _costs.merc_texts()
 _rnd = lambda v_: float('%.10g' % v_)
+_CONTRACT = ['Mercenary First Contract', 'Mercenary Second Contract', 'Mercenary Third Contract', 'Mercenary Fourth Contract']
+_ASC3 = 'Ascension 3: '
+
+
+def _mu_item(name, icon, paras, source, cx, asc_min=None, asc_max=None, asc_not=None, more_src=()):
+    return {'name': name, 'icon': icon, 'description': [{'text': t_, 'formulas': [], 's': None, **({'a': a_} if a_ else {})} for t_, a_ in paras],
+            'sources': [{'kind': 'Upgrade', 'name': n_} for n_ in (source,) + tuple(more_src)], 'requirements': [], 'conditions': [], 'undecoded': [],
+            'asc_min': asc_min, 'asc_max': asc_max, **({'asc_not': asc_not} if asc_not else {}), 'cx': cx}
+
+
+def _mu_k(r_, t_):
+    k_ = int(r_['k'])
+    paras = [(_tx['tier'].replace('%0', str(t_)), None)]
+    if k_ % 4 == 0: paras += [(_tx['dragon'], [1]), (_tx['mad'], [3])]      # the game adds these lines at the fourth upgrade of a tier: a Dragon upgrade while playing at Ascension 1 (before 2), a MAD (Archon, Djinn, Makers) one once the Duel is done (Ascension 3)
+    return _mu_item(_tx['name'].replace('%0', str(k_)), 'MercenaryUpgrade%d' % k_, paras, _CONTRACT[t_ - 1],
+                    [['Faction upgrade', _rnd(r_['own'])], ['Dragon upgrade', _rnd(r_['dragon'])], ['Astral upgrade', _rnd(r_['astral'])]],
+                    *((3, 4, None) if t_ == 4 else (None, None, [2, 4])))
+
+
+_tiers = {t_['t']: t_['rows'] for t_ in _mu['tiers']}
+_align = [['Tier %d upgrade' % u_, _rnd(c_)] for u_, c_ in _mu['align']]
+_sections = [{'h': 'Tier %d upgrades' % t_, 'items': [_mu_k(r_, t_) for r_ in _tiers[t_]]} for t_ in (1, 2, 3)]
+_sections.append({'h': 'Round Table and Dark Covenant', 'note': 'Only available in Ascension 1', 'items': [
+    _mu_item(_tx['align_name'], 'MercenaryUpgrade13_' + al_, [(_tx['align'].replace('%0', al_), None)], _CONTRACT[2], _align, 1, 2, None, (up_,))
+    for al_, up_ in (('Good', 'Round Table'), ('Evil', 'Dark Covenant'))]})
+_sections.append({'h': 'Tier 4 upgrades', 'note': 'Only available in Ascension 3', 'items': [_mu_k(r_, 4) for r_ in _tiers[4]]})
+_INTRO = 'The %s costs are given in faction coins; the types needed are the types associated with the faction whose %s you wish to buy.'
+_bs = _tx['budget_spell']
+_budget_formula = {'latex': r'v = \min\left(%d,\; %d + %d \cdot T^{%s}\right)' % (_tx['budget_spell'][0], _tx['budget_spell'][1], _tx['budget_spell'][2], '%g' % _tx['budget_spell'][3]),
+                   'vars': [{'symbol': 'T', 'text': 'Activity time of the selected spell (seconds)'}], 'label': 'Research budget', 'shown': True}
 for u in by_cat['allegiances']:
     if u['name'] in _spell:
-        u['sources'] = [{'kind': 'Upgrade', 'name': 'Mercenary First Contract' if u['name'] == 'Mercenary Magic Contract' else 'Mercenary Third Contract'}]
-        u['mu'] = {'title': 'Spell Faction Coin costs', 'note': 'Click for spell faction coin costs',
-                   'intro': 'The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.',
-                   'sections': [{'h': n_, 'head': ['Faction spell', 'Dragon spell', 'Astral spell'], 'rows': [[_rnd(_spell[n_][k_]) for k_ in ('own', 'dragon', 'astral')]]}
-                                for n_ in ('Mercenary Magic Contract', 'Mercenary Sorcery Contract')]}
+        u['sources'] = [{'kind': 'Upgrade', 'name': _CONTRACT[0] if u['name'] == 'Mercenary Magic Contract' else _CONTRACT[2]}]
+        u['mu'] = {'title': 'Spell Faction Coin costs', 'note': 'Click for spell faction coin costs', 'intro': _INTRO % ('spell', 'spell'),
+                   'sections': [{'head': ['Contract', 'Faction spell', 'Dragon spell', 'Astral spell'],
+                                 'rows': [[n_.replace('Mercenary ', '')] + [_rnd(_spell[n_][k_]) for k_ in ('own', 'dragon', 'astral')] for n_ in ('Mercenary Magic Contract', 'Mercenary Sorcery Contract')]}]}
         u['cost']['coins'] = [_rnd(c_) for c_ in _spell[u['name']]['coins']]      # the coins of the spell bought (free from Ascension 1)
+        u['description'] = [dict(u['description'][0], s=None), {'text': _ASC3 + _tx['budget_spell_text'], 'formulas': [_budget_formula], 's': None}]
+    if u['name'] in ('Mercenary First Contract', 'Mercenary Fourth Contract'):      # the Research budget of Ascension 3
+        u['description'].append({'text': _ASC3 + _tx['budget_each'].replace('%0', str(_tx['budget_first' if 'First' in u['name'] else 'budget_fourth'])), 'formulas': [], 's': None})
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16
-    'sources': [{'kind': 'Upgrade', 'name': 'Mercenary First Contract'}], 'requirements': [], 'conditions': [], 'undecoded': [],
+    'sources': [{'kind': 'Upgrade', 'name': _CONTRACT[0]}], 'requirements': [], 'conditions': [], 'undecoded': [],
     'asc_min': None, 'asc_max': None, 'group': None, 'tier': -1, 'building': None, 'faction': 11, 'akind': 'perk', 'perk': None, 'tier_no': None,
     'cost': {'coins': [0, 0, 0, 0, 0], 'fc': {}, 'fc_a4': {}, 'free_start': False},
-    'mu': {'title': 'Mercenary Upgrade Faction Coin costs', 'note': 'Click for Mercenary Upgrade Faction Coin costs',
-           'intro': 'The upgrade costs are given in faction coins; the types needed are the types associated with the faction whose upgrade you wish to buy.',
-           'sections': [dict({'h': 'Tier %d upgrades' % t_['t'], 'head': ['Mercenary Upgrade', 'Faction upgrade', 'Dragon upgrade', 'Astral upgrade'],
-                              'rows': [[str(r_['k']), _rnd(r_['own']), _rnd(r_['dragon']), _rnd(r_['astral'])] for r_ in t_['rows']]},
-                             **({'foot': 'Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction '
-                                         '(your alignment), for ' + ', '.join(f'{_rnd(c_):,.0f}' for _, c_ in _mu['align'][:-1]) + ' or ' + f"{_rnd(_mu['align'][-1][1]):,.0f}" + ' Faction Coins.'} if t_['t'] == 4 else {}))
-                        for t_ in _mu['tiers']]},
+    'mu': {'title': 'Mercenary Upgrade Faction Coin costs', 'note': 'Click for Mercenary Upgrade Faction Coin costs', 'intro': _INTRO % ('upgrade', 'upgrade'), 'sections': _sections},
 })
+for u in by_cat['magic']:      # the extra upgrade of the Round Table and the Dark Covenant: only at Ascension 1 (no Duel yet, the Camp and Garrison exist), so the line goes last, marked
+    if u['name'] in ('Round Table', 'Dark Covenant'):
+        i_ = next(i for i, p in enumerate(u['description']) if p['text'].startswith('Select one additional upgrade'))
+        p_ = u['description'].pop(i_)
+        p_['text'] = 'Ascension 1: ' + p_['text']
+        u['description'].append(p_)
 
 # nobody can play as a Mercenary at Ascension 2 or 4 (Mercenary First Contract cannot be bought then), so the upgrades of the
 # Mercenary faction cannot be bought either; the heritage (Mercenary Badge) and the Set do not need the faction

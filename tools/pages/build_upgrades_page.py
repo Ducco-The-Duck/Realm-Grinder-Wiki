@@ -106,14 +106,15 @@ def item(u):
     if len(forms) == 1: forms[0]['lb'] = None
     return {
         'n': u['name'], 'i': icon_file(u['icon']),
-        'd': [{'t': p['text'], 's': p['s'], **({'np': 1} if p.get('np') else {})} for p in u['description']], 'f': forms,
+        'd': [{'t': p['text'], 's': p['s'], **({'np': 1} if p.get('np') else {}), **({'a': p['a']} if p.get('a') else {})} for p in u['description']], 'f': forms,
         's': [f"{s['kind']}: {s['name']}" for s in u['sources']] + u['requirements'],
         'o': u['conditions'], 'lo': lo_of(u), 'hi': u['asc_max'],
         **({'an': u['asc_not']} if u.get('asc_not') else {}), **({'ns': 1} if u.get('asc_not_say') else {}),
         'm': [{'t': b['text'], 's': b['s'], 'f': [{'l': f['latex'], 'v': f['vars']} for f in b['formulas']]}
               for b in u['more']] if u.get('more') else None,
         'mn': u.get('more_note'),
-        **({'mu': u['mu']} if u.get('mu') else {}),
+        **({'mu': dict(u['mu'], sections=[dict(s_, **({'items': [item(x_) for x_ in s_['items']]} if 'items' in s_ else {})) for s_ in u['mu']['sections']])} if u.get('mu') else {}),
+        **({'cx': u['cx']} if u.get('cx') else {}),
         **({'c': u['_cost']} if '_cost' in u else {}),
         **({'cb': [dict(item({'name': c['name'], 'icon': c['icon'], 'description': [dict(q, s=q.get('s')) for q in c['description']], 'sources': [], 'requirements': [],
                                 'conditions': [], 'asc_min': 4, 'asc_max': None, **({'_cost': c['_cost']} if '_cost' in c else {})}), sub=c['note']) for c in u['combos']]} if u.get('combos') else {}),
@@ -307,7 +308,7 @@ data = json.dumps({'max': meta['max_ascension'], 'sections': sections, 'factions
                   separators=(',', ':')).replace('</', '<\\/')
 
 import catalog
-BIG = ('bl', 'lg', 'st', 'lp', 'cb')      # the lists that the click on a Bloodline, Lineage, Artifact Set, Legacy Combo object opens: a pinned object only shows its popup
+BIG = ('bl', 'lg', 'st', 'lp', 'cb', 'mu')      # the lists that the click on a Bloodline, Lineage, Artifact Set, Legacy Combo object opens: a pinned object only shows its popup
 _up = catalog.unique('upgrade', [(it['n'], {k: v for k, v in it.items() if k not in BIG}) for s in sections for e in s['entries'] for it in e['items']])
 for _n, _it in FU_ALL['items'].items(): _up.setdefault(_n, {k: v for k, v in _it.items() if k not in BIG})      # the faction's own Bloodline, Lineage and Set live in the lists of the umbrella objects
 for _it in list(FU_ALL['items'].values()) + [it for s in sections for e in s['entries'] for it in e['items']]:      # the upgrade that each perk of a Lineage unlocks (shown in the perks window)
