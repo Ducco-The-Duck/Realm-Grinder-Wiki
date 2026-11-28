@@ -63,8 +63,6 @@ def game_nav(current=None, current_file=None):
         lg = ' long' if len(label) > 10 else ''      # a longer name gets a ribbon a little wider than the frame
         z = ';--z:.84' if ic in SMALL else ''      # sprites that fill their whole square are drawn a little smaller so they stay inside the frame
         inner = f'<img src="assets/ui/nav/{ic}.png" alt="" style="--y:{4 + y}{z}"><span class="n">{label}</span>'
-        if href == CODEX:      # the Codex is still being written
-            inner += '<span class="uc">'+HAT+'</span>'
         if href in DROPDOWNS:
             def link(f, n):
                 own = {h for _, h in mechanics_list() if '#' not in h}      # the pages of mechanics that have their own
@@ -78,7 +76,6 @@ def game_nav(current=None, current_file=None):
                 else:
                     links += link(f, n)
             q = "'"
-            if href == CODEX: links = '<span class="uc-note">'+HAT+'Under construction</span>' + links
             out.append(f'<span class="dd-nav"><a class="tab{lg}" role="button" tabindex="0"{cur} onclick="this.parentNode.classList.toggle({q}open{q})">{inner}</a>'
                        f'<span class="dd-menu">{links}</span></span>')
         else:
