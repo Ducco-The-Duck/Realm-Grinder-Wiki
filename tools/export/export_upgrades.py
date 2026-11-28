@@ -997,7 +997,7 @@ for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union P
     u['conditions'] = ['being at Reincarnation 170 or higher']      # the class's test (and Ascension 3, the Mercenary Duel)
     u['asc_min'] = 3
     u['description'] = [{'text': _un['text'], 'formulas': [], 's': None},
-                        {'text': _ASC3 + _un['budget_text'], 's': None, 'formulas': [{
+                        {'text': _un['budget_text'], 's': None, 'formulas': [{
                             'latex': r'v = %d \cdot N' % _un['mult'],
                             'vars': [{'symbol': 'N', 'text': 'Upgrades you have bought from the faction of the Union Power you picked'}], 'label': 'Research budget', 'shown': True}]}]
     u['cx'] = [['Union of a base faction', _rnd(_un['base']), '@'], ['Union of Dwarf, Drow or Dragon', _rnd(_un['prestige']), '@'], ['Union of an astral faction', _rnd(_un['astral']), '@'],
