@@ -666,7 +666,7 @@ COST_AMOUNTS = {
     'Goblin Bloodline': [('Reduce all building cost multipliers.', 'Reduce all building cost multipliers. (-0.01 each)')],
     'Titan Perk 1': [('building cost multiplier and increase', 'building cost multiplier (-0.02 each) and increase')],
 }      # name -> text replacements: the amount each cost multiplier is lowered by (read from the production code)
-MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract'}      # the Mercenary faction upgrades (one per alignment)
+MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract', 'Mercenary Sorcery Contract'}      # the Mercenary faction upgrades (one per alignment)
 ALEG_NAME = {0: 'Fairy', 1: 'Elf', 2: 'Angel', 3: 'Goblin', 4: 'Undead', 5: 'Demon', 6: 'Titan', 7: 'Druid', 8: 'Faceless',
              9: 'Dwarf', 10: 'Drow', 11: 'Mercenary', 12: 'Dragon', 13: 'Archon', 14: 'Djinn', 15: 'Makers'}
 
@@ -946,9 +946,12 @@ for items_ in by_cat.values():
 # Coins each of the 16 takes (run in the engine); the Magic Contract (a spell of any faction) sits with it in the first contract's row
 import costs as _costs
 _mu = _costs.merc_upgrade()
+_spell = _costs.merc_spell_costs()
 _rnd = lambda v_: float('%.10g' % v_)
 for u in by_cat['allegiances']:
-    if u['name'] == 'Mercenary Magic Contract': u['sources'] = [{'kind': 'Upgrade', 'name': 'Mercenary First Contract'}]
+    if u['name'] in _spell:      # the Magic Contract is there from the first contract, the Sorcery Contract needs the third; the Faction Coins of the spell bought are named in the cost
+        u['sources'] = [{'kind': 'Upgrade', 'name': 'Mercenary First Contract' if u['name'] == 'Mercenary Magic Contract' else 'Mercenary Third Contract'}]
+        u['cost_note'] = _spell[u['name']]
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': _mu['text'], 'formulas': [], 's': None}],

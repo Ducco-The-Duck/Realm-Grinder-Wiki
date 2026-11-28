@@ -688,7 +688,7 @@ popups are always the base values <i>v</i>.</div>
     var parts=[];
     if(c[0]>0) parts.push(cnum(c[0])+' '+coins[0][asc]);
     c[1].forEach(function(f){ parts.push(cnum(f[1])+' '+coins[1][f[0]]+(f[1]===1 ? ' Coin' : ' Coins')); });
-    return 'Cost: '+(parts.length ? parts.join(', ') : 'Free');
+    return 'Cost: '+(parts.length ? parts.join(', ') : 'Free')+(u.cn ? ' ('+cnum(u.cn)+' Faction Coins associated with the faction whose spell you want to buy)' : '');
   }
   function placeTip(anchor, clamp){      // show #tip above the anchor (below when there is no room), its arrow under the anchor; clamp: also keep it inside the window at the bottom
     var tip=document.getElementById('tip');

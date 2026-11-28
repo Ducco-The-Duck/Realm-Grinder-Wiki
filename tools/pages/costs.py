@@ -396,6 +396,23 @@ def facility_check(verbose=False):
 
 
 # ---- the Mercenary Upgrades: the Faction Coins each of the 16 costs (the class's static cost method, run in the engine) ---------------------------------------
+def merc_spell_costs():
+    """{'Mercenary Magic Contract': Faction Coins of the faction whose spell is bought (each of its coins), 'Mercenary Sorcery Contract': the same}: the contract class's static cost method (the slot 0 is the first spell, 1 the second), run in the engine"""
+    import json, quickjs
+    names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
+    J = lambda t: names[t]
+    ctx = quickjs.Context()
+    ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
+    prog = """(function () { var C = __CLS, out = [];
+  for (var m = 0; m <= 1; m++) { C.__SLOT = m; var row = []; for (var c = 0; c <= 15; c++) { var v = Math.round(C.__COST({ __FAC: 0 }, c)); if (v) row.push([c, v]); } out.push(row); }
+  return JSON.stringify(out); })()"""
+    for k, v in (('__CLS', J('§;!D§')), ('__SLOT', J('§9![§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§'))):
+        prog = prog.replace(k, v)
+    rows = json.loads(ctx.eval(prog))
+    assert all(len(r) == 1 and r[0][0] == 0 for r in rows), rows      # a Fairy spell: the Fairy coin only
+    return {'Mercenary Magic Contract': rows[0][0][1], 'Mercenary Sorcery Contract': rows[1][0][1]}
+
+
 def merc_upgrade():
     """{'text': the game's description of Mercenary Upgrade 1, 'icon': its icon name, 'tiers': [{'t': tier, 'rows': [{'k': the upgrade's number, 'own': Faction Coins of the bought upgrade's own faction,
     'dragon': of each of the two coins of a Dragon upgrade, 'astral': of each of the two coins of an astral upgrade}]}], 'align': [(tier, cost)] (Mercenary Upgrade 13 before the Mercenary Duel, the Alignment Upgrade)}.

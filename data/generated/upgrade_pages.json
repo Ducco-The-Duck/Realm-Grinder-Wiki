@@ -14736,6 +14736,7 @@
 "fc_a4": {},
 "free_start": false
 },
+"cost_note": 5000,
 "asc_not": [
 2,
 4
@@ -15011,6 +15012,54 @@
 "fc_a4": {},
 "free_start": false
 },
+"asc_not": [
+2,
+4
+]
+},
+{
+"name": "Mercenary Sorcery Contract",
+"icon": "MercenarySorceryContract",
+"order": 501,
+"id": 501,
+"description": [
+{
+"text": "You can purchase a spell from any faction. You will not be able to change it during the current Era.",
+"formulas": [],
+"s": 3
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Third Contract"
+}
+],
+"requirements": [],
+"conditions": [],
+"undecoded": [],
+"asc_min": null,
+"asc_max": null,
+"group": null,
+"tier": -1,
+"building": null,
+"faction": 11,
+"akind": "perk",
+"perk": null,
+"tier_no": null,
+"cost": {
+"coins": [
+0,
+0,
+0,
+0,
+0
+],
+"fc": {},
+"fc_a4": {},
+"free_start": false
+},
+"cost_note": 250000,
 "asc_not": [
 2,
 4
