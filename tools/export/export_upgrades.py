@@ -962,7 +962,7 @@ def _mu_item(name, icon, paras, source, cx, asc_min=None, asc_max=None, asc_not=
 def _mu_k(r_, t_):
     k_ = int(r_['k'])
     paras = [(_tx['tier'].replace('%0', str(t_)), None)]
-    if k_ % 4 == 0: paras += [(_tx['dragon'], [1]), (_tx['mad'], [3])]      # the game adds these lines at the fourth upgrade of a tier: a Dragon upgrade while playing at Ascension 1 (before 2), a MAD (Archon, Djinn, Makers) one once the Duel is done (Ascension 3)
+    if k_ % 4 == 0: paras += [(_tx['dragon'], [1]), (_tx['mad'].replace('MAD', 'Astral'), [3])]      # the game adds these lines at the fourth upgrade of a tier: a Dragon upgrade while playing at Ascension 1 (before 2), a MAD (Archon, Djinn, Makers) one once the Duel is done (Ascension 3)
     return _mu_item(_tx['name'].replace('%0', str(k_)), 'MercenaryUpgrade%d' % k_, paras, _CONTRACT[t_ - 1],
                     [['Faction upgrade', _rnd(r_['own'])], ['Dragon upgrade', _rnd(r_['dragon'])], ['Astral upgrade', _rnd(r_['astral'])]],
                     *((3, 4, None) if t_ == 4 else (None, None, [2, 4])))
