@@ -1001,7 +1001,7 @@ for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union P
                         {'text': _un['budget_text'], 's': None, 'formulas': [{
                             'latex': r'v = %d \cdot N' % _un['mult'],
                             'vars': [{'symbol': 'N', 'text': 'Upgrades you have bought from the faction of the Union Power you picked'}], 'label': 'Research budget', 'shown': True}]}]
-    u['cx'] = [['Base Faction Union', _rnd(_un['base']), '@'], ['Prestige Faction Union', _rnd(_un['prestige']), '@'], ['Astral Faction Union', _rnd(_un['astral']), '@']]
+    u['cx'] = [['Base Faction Union', _rnd(_un['base']), '@'], ['Prestige Faction Union', _rnd(_un['prestige']), '@'], ['Astral Faction Union', _rnd(_un['astral']), '@'], ['', _rnd(_un['fc']), 'Faction Coins']]
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16
