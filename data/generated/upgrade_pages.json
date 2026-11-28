@@ -15213,6 +15213,77 @@
 ]
 },
 {
+"name": "Mercenary Building Contract",
+"icon": "MercenaryBuildingContract",
+"order": 511,
+"id": 511,
+"description": [
+{
+"text": "You can purchase one Ascension 2 Unique Building from any faction, provided you meet the requisites. You will not be able to change it during the current Era.",
+"formulas": [],
+"s": null
+}
+],
+"sources": [
+{
+"kind": "Upgrade",
+"name": "Mercenary Duel"
+}
+],
+"requirements": [],
+"conditions": [
+"being at Reincarnation 165 or higher"
+],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": null,
+"group": null,
+"tier": -1,
+"building": null,
+"faction": 11,
+"akind": "perk",
+"perk": null,
+"tier_no": null,
+"cost": {
+"coins": [
+0,
+0,
+0,
+0,
+0
+],
+"fc": {},
+"fc_a4": {},
+"free_start": false
+},
+"cx": [
+[
+"Base Faction Building",
+1e+85,
+"@"
+],
+[
+"Prestige Faction Building",
+1e+93,
+"@"
+],
+[
+"Astral Faction Building",
+1e+101,
+"@"
+],
+[
+"",
+1e+50,
+"Faction Coins"
+]
+],
+"asc_not": [
+2,
+4
+]
+},
+{
 "name": "Mercenary Union Contract",
 "icon": "MercenaryUnionContract",
 "order": 512,
@@ -27640,7 +27711,8 @@
 "Tier 3 upgrade",
 27000.0
 ]
-]
+],
+"key": "Mercenary Alignment Upgrade (Good)"
 },
 {
 "name": "Mercenary Alignment Upgrade",
@@ -27680,7 +27752,8 @@
 "Tier 3 upgrade",
 27000.0
 ]
-]
+],
+"key": "Mercenary Alignment Upgrade (Evil)"
 }
 ]
 },

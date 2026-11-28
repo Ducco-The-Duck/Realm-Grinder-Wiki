@@ -1029,7 +1029,7 @@ nav.tabs .dd-menu .uc-note svg{width:1.3em;height:1.3em}
   // greyed out when it is not available in asc; a click opens what the upgrade holds (the perks of a Lineage, the upgrades of a Legacy Combos / Bloodlines / Lineages / Artifact Sets container)
   var UPG_TRIM={Fairy:1,Elven:1,Angel:1,Goblin:1,Undead:1,Demon:1,Titan:1,Druid:1,Faceless:1,Dwarven:1,Drow:1,Mercenary:1,Dragon:1,Archon:1,Djinn:1,Makers:1};
   function upgItemCell(it, asc, coins, plain){      // plain: no click (the object of the tray)
-    var b=makeCell(it.n, '', 'upgrade|'+it.n), tip=document.getElementById('tip');
+    var b=makeCell(it.n, '', 'upgrade|'+(it.k||it.n)), tip=document.getElementById('tip');
     if(it.fn && UPG_TRIM[it.fn]) b.classList.add('t-'+it.fn);
     if(it.i){ var im=ce('img'); im.src='assets/icons/'+encodeURIComponent(it.i); im.alt=''; b.appendChild(im); }
     var na=upgUnavailable(it,asc), k=na?0:upgPenalty(it,asc);

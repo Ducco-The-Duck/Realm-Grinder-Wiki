@@ -521,3 +521,27 @@ def merc_union_costs():
     res['text'] = one(r'_\("(You can purchase one Union Power from any faction[^"]*)"')
     res['budget_text'] = one(r'_\("(Increase Research budget in each branch based on the faction of upgrades purchased\.) \(\+%0\)"')
     return res
+
+
+def merc_building_costs():
+    """the Mercenary Building Contract: {'base', 'prestige', 'astral': the coins of the building bought, 'fc': Faction Coins of each of the faction's coins, 'reinc': the Reincarnation it starts at, 'text': the game's text},
+    the class's static cost methods run in the engine, the rest read from the class"""
+    import json, quickjs
+    names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
+    J = lambda t: names[t]
+    ctx = quickjs.Context()
+    ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
+    prog = """(function () { var C = __CLS, out = {};
+  [['base', 0], ['prestige', 9], ['prestige', 12], ['prestige', 10], ['astral', 13], ['astral', 14], ['astral', 15]].forEach(function (p) {
+    var v = C.__COINS({ __FAC: p[1] }); if (out[p[0]] !== undefined && out[p[0]] !== v) throw 'two amounts'; out[p[0]] = v; });
+  var row = []; for (var c = 0; c <= 15; c++) { var v = Math.round(C.__COST({ __FAC: 0 }, c)); if (v) row.push([c, v]); } out.fc = row;
+  return JSON.stringify(out); })()"""
+    for k, v in (('__CLS', J('§^"\'§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§')), ('__COINS', J('§2]§'))):
+        prog = prog.replace(k, v)
+    res = json.loads(ctx.eval(prog))
+    assert [c_ for c_, _ in res['fc']] == [0], res['fc']
+    res['fc'] = res['fc'][0][1]
+    t = open(os.path.join(SCRIPTS, '§!%3F§', '§^%22\'§.as'), encoding='utf8').read()
+    res['reinc'] = int(re.search(r'§8!H§ >= (\d+)', t).group(1))
+    res['text'] = re.search(r'§7#§ = _\("(You can purchase one Ascension 2 Unique Building[^"]*)"\)', t).group(1)
+    return res

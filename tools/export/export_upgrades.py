@@ -666,7 +666,7 @@ COST_AMOUNTS = {
     'Goblin Bloodline': [('Reduce all building cost multipliers.', 'Reduce all building cost multipliers. (-0.01 each)')],
     'Titan Perk 1': [('building cost multiplier and increase', 'building cost multiplier (-0.02 each) and increase')],
 }      # name -> text replacements: the amount each cost multiplier is lowered by (read from the production code)
-MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract', 'Mercenary Sorcery Contract', 'Mercenary Union Contract'}      # the Mercenary faction upgrades (one per alignment)
+MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract', 'Mercenary Sorcery Contract', 'Mercenary Union Contract', 'Mercenary Building Contract'}      # the Mercenary faction upgrades (one per alignment)
 ALEG_NAME = {0: 'Fairy', 1: 'Elf', 2: 'Angel', 3: 'Goblin', 4: 'Undead', 5: 'Demon', 6: 'Titan', 7: 'Druid', 8: 'Faceless',
              9: 'Dwarf', 10: 'Drow', 11: 'Mercenary', 12: 'Dragon', 13: 'Archon', 14: 'Djinn', 15: 'Makers'}
 
@@ -972,7 +972,7 @@ _tiers = {t_['t']: t_['rows'] for t_ in _mu['tiers']}
 _align = [['Tier %d upgrade' % u_, _rnd(c_)] for u_, c_ in _mu['align']]
 _sections = [{'h': 'Tier %d upgrades' % t_, 'items': [_mu_k(r_, t_) for r_ in _tiers[t_]]} for t_ in (1, 2, 3)]
 _sections.append({'h': 'Round Table and Dark Covenant', 'note': 'Only available in Ascension 1', 'items': [
-    _mu_item(_tx['align_name'], 'MercenaryUpgrade13_' + al_, [(_tx['align'].replace('%0', al_), None)], _CONTRACT[2], _align, 1, 2, None, (up_,))
+    dict(_mu_item(_tx['align_name'], 'MercenaryUpgrade13_' + al_, [(_tx['align'].replace('%0', al_), None)], _CONTRACT[2], _align, 1, 2, None, (up_,)), key=_tx['align_name'] + ' (%s)' % al_)
     for al_, up_ in (('Good', 'Round Table'), ('Evil', 'Dark Covenant'))]})
 _sections.append({'h': 'Tier 4 upgrades', 'note': 'Only available in Ascension 3', 'items': [_mu_k(r_, 4) for r_ in _tiers[4]]})
 _INTRO = 'The %s costs are given in faction coins; the types needed are the types associated with the faction whose %s you wish to buy.'
@@ -1002,6 +1002,16 @@ for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union P
                             'latex': r'v = %d \cdot N' % _un['mult'],
                             'vars': [{'symbol': 'N', 'text': 'Upgrades you have bought from the faction of the Union Power you picked'}], 'label': 'Research budget', 'shown': True}]}]
     u['cx'] = [['Base Faction Union', _rnd(_un['base']), '@'], ['Prestige Faction Union', _rnd(_un['prestige']), '@'], ['Astral Faction Union', _rnd(_un['astral']), '@'], ['', _rnd(_un['fc']), 'Faction Coins']]
+_bc = _costs.merc_building_costs()
+for u in by_cat['allegiances']:      # the Mercenary Building Contract: one second unique building of any faction (the Fourth Contract's row on the Factions page)
+    if u['name'] != 'Mercenary Building Contract': continue
+    u['sources'] = [{'kind': 'Upgrade', 'name': 'Mercenary Duel'}]
+    u['requirements'] = []
+    u['conditions'] = ['being at Reincarnation %d or higher' % _bc['reinc']]
+    u['asc_min'] = 3
+    u['description'] = [{'text': _bc['text'], 'formulas': [], 's': None}]
+    u['cx'] = [['Base Faction Building', _rnd(_bc['base']), '@'], ['Prestige Faction Building', _rnd(_bc['prestige']), '@'], ['Astral Faction Building', _rnd(_bc['astral']), '@'],
+               ['', _rnd(_bc['fc']), 'Faction Coins']]
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16

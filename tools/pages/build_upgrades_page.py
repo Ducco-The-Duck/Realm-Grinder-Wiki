@@ -115,6 +115,7 @@ def item(u):
         'mn': u.get('more_note'),
         **({'mu': dict(u['mu'], sections=[dict(s_, **({'items': [item(x_) for x_ in s_['items']]} if 'items' in s_ else {})) for s_ in u['mu']['sections']])} if u.get('mu') else {}),
         **({'cx': u['cx']} if u.get('cx') else {}),
+        **({'k': u['key']} if u.get('key') else {}),
         **({'c': u['_cost']} if '_cost' in u else {}),
         **({'cb': [dict(item({'name': c['name'], 'icon': c['icon'], 'description': [dict(q, s=q.get('s')) for q in c['description']], 'sources': [], 'requirements': [],
                                 'conditions': [], 'asc_min': 4, 'asc_max': None, **({'_cost': c['_cost']} if '_cost' in c else {})}), sub=c['note']) for c in u['combos']]} if u.get('combos') else {}),
@@ -265,7 +266,7 @@ def faction_upgrades():
         rows = [[u['name']] for u in tiers]
         for u in mine:
             if u['akind'] != 'perk': continue
-            r = (u['perk'] - 1) // 3 if u['perk'] else 3 if u['name'] == 'Mercenary Union Contract' else next(i for i, t in enumerate(tiers) if u['sources'] and u['sources'][0]['name'] == t['name'])      # the perks come three to a tier (the Mercenary ones name their contract)
+            r = (u['perk'] - 1) // 3 if u['perk'] else 3 if u['name'] in ('Mercenary Union Contract', 'Mercenary Building Contract') else next(i for i, t in enumerate(tiers) if u['sources'] and u['sources'][0]['name'] == t['name'])      # the perks come three to a tier (the Mercenary ones name their contract)
             rows[r].append(u['name'])
         one = lambda k: next((u['name'] for u in mine if u['akind'] == k), None)
         sp = next((re.sub('^having the spell ', '', c) for u in mine if u['akind'] == 'spell' for c in u['conditions']), None)      # the spell the faction's spell upgrade belongs to
@@ -314,6 +315,9 @@ for _n, _it in FU_ALL['items'].items(): _up.setdefault(_n, {k: v for k, v in _it
 for _it in list(FU_ALL['items'].values()) + [it for s in sections for e in s['entries'] for it in e['items']]:      # the upgrade that each perk of a Lineage unlocks (shown in the perks window)
     for _p in _it.get('lp') or []:
         if _p.get('it'): _up.setdefault(_p['it']['n'], {k: v for k, v in _p['it'].items() if k not in BIG})
+for _it in list(FU_ALL['items'].values()) + [it for s in sections for e in s['entries'] for it in e['items']]:      # the objects of the Mercenary Upgrade window (pinnable like any object)
+    for _s in (_it.get('mu') or {}).get('sections', []):
+        for _x in _s.get('items') or []: _up.setdefault(_x.get('k') or _x['n'], {k: v for k, v in _x.items() if k not in BIG})
 catalog.write('upgrade', {'coins': COIN_NAMES, 'items': _up})      # for the tray
 html = tmpl.load('upgrades.html')
 import search_snippet
