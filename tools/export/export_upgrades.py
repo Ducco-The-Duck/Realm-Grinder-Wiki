@@ -1003,6 +1003,12 @@ for u in by_cat['magic']:      # the extra upgrade of the Round Table and the Da
         p_ = u['description'].pop(i_)
         p_['text'] = 'Ascension 1: ' + p_['text']
         u['description'].append(p_)
+    if u['name'] == 'Round Table':      # the cap of Share Benefits' tiers grows at Ascension 3 (the game's text computes it from the class)
+        _rt = _costs.round_table_tiers()
+        _cap = 'Can be cast up to %d tiers.' % _rt[0]
+        assert len({_rt[a_] for a_ in (1, 2)} | {_rt[0]}) == 1 and _rt[3] == _rt[4], _rt
+        for p_ in u['description']:
+            if _cap in p_['text']: p_['text'] = p_['text'].replace(_cap, _cap + ' (%d in Ascension 3)' % _rt[3])
 
 # nobody can play as a Mercenary at Ascension 2 or 4 (Mercenary First Contract cannot be bought then), so the upgrades of the
 # Mercenary faction cannot be bought either; the heritage (Mercenary Badge) and the Set do not need the faction

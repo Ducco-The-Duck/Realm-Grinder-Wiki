@@ -482,3 +482,16 @@ def merc_texts():
     assert re.search(pat, sorcery) and re.search(pat, sorcery).groups() == re.search(pat, magic).groups()
     out['budget_spell_text'] = one(r'_\("(Increase Research budget based on the activity time of the selected spell in its respective branch\.) \(\+%0\)"', magic)
     return out
+
+
+def round_table_tiers():
+    """{Ascension: the number of tiers the Round Table's text names} (the class's cap method plus 1, as the text computes it), run in the engine"""
+    import json, quickjs
+    names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
+    J = lambda t: names[t]
+    ctx = quickjs.Context()
+    ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
+    prog = "(function () { var o = {}; for (var a = 0; a <= __MAXA; a++) { __G.__ASC = a; o[a] = __CLS.__CAP() + 1; } return JSON.stringify(o); })()"
+    for k, v in (('__CLS', J('§=!i§')), ('__CAP', J('§8"5§')), ('__G', J('§8G§')), ('__ASC', J('§,P§')), ('__MAXA', str(MAXA))):
+        prog = prog.replace(k, v)
+    return {int(k): v for k, v in json.loads(ctx.eval(prog)).items()}
