@@ -15172,7 +15172,7 @@
 "s": null
 },
 {
-"text": "Ascension 3: Increase Research budget in each branch by +1000.",
+"text": "Increase Research budget in each branch by +1000.",
 "formulas": [],
 "s": null
 }
@@ -15186,7 +15186,7 @@
 "requirements": [],
 "conditions": [],
 "undecoded": [],
-"asc_min": null,
+"asc_min": 3,
 "asc_max": null,
 "group": "MercenaryFaction",
 "tier": -1,
@@ -15272,24 +15272,19 @@
 },
 "cx": [
 [
-"Union of a base faction",
+"Base Faction Union",
 1e+105,
 "@"
 ],
 [
-"Union of Dwarf, Drow or Dragon",
+"Prestige Faction Union",
 1e+113,
 "@"
 ],
 [
-"Union of an astral faction",
+"Astral Faction Union",
 1e+121,
 "@"
-],
-[
-"Of the picked faction",
-1e+60,
-"Faction Coins"
 ]
 ],
 "asc_not": [

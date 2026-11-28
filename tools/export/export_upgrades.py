@@ -988,7 +988,8 @@ for u in by_cat['allegiances']:
         u['cost']['coins'] = [_rnd(c_) for c_ in _spell[u['name']]['coins']]      # the coins of the spell bought (free from Ascension 1)
         u['description'] = [dict(u['description'][0], s=None), {'text': _ASC3 + _tx['budget_spell_text'], 'formulas': [_budget_formula], 's': None}]
     if u['name'] in ('Mercenary First Contract', 'Mercenary Fourth Contract'):      # the Research budget of Ascension 3
-        u['description'].append({'text': _ASC3 + _tx['budget_each'].replace('%0', str(_tx['budget_first' if 'First' in u['name'] else 'budget_fourth'])), 'formulas': [], 's': None})
+        u['description'].append({'text': ('' if 'Fourth' in u['name'] else _ASC3) + _tx['budget_each'].replace('%0', str(_tx['budget_first' if 'First' in u['name'] else 'budget_fourth'])), 'formulas': [], 's': None})      # the Fourth Contract needs the Duel, so it only exists at Ascension 3
+    if u['name'] == 'Mercenary Fourth Contract': u['asc_min'] = 3
 _un = _costs.merc_union_costs()
 for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union Power of any faction; in the Fourth Contract's row, with the Obsidian Crown as its requirement
     if u['name'] != 'Mercenary Union Contract': continue
@@ -1000,8 +1001,7 @@ for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union P
                         {'text': _un['budget_text'], 's': None, 'formulas': [{
                             'latex': r'v = %d \cdot N' % _un['mult'],
                             'vars': [{'symbol': 'N', 'text': 'Upgrades you have bought from the faction of the Union Power you picked'}], 'label': 'Research budget', 'shown': True}]}]
-    u['cx'] = [['Union of a base faction', _rnd(_un['base']), '@'], ['Union of Dwarf, Drow or Dragon', _rnd(_un['prestige']), '@'], ['Union of an astral faction', _rnd(_un['astral']), '@'],
-               ['Of the picked faction', _rnd(_un['fc']), 'Faction Coins']]
+    u['cx'] = [['Base Faction Union', _rnd(_un['base']), '@'], ['Prestige Faction Union', _rnd(_un['prestige']), '@'], ['Astral Faction Union', _rnd(_un['astral']), '@']]
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16
