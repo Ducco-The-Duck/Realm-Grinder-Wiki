@@ -248,6 +248,7 @@
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
     if(!plain && it.mu) tip.appendChild(ce('div','more',it.mu.note));
+    if(it.cx || it.mu) tip.appendChild(ce('div','csep'));      // a line under the cost, apart from the rest of the popup
     if(it.o.length){
       var rs=[], os=[];
       var st=[];
@@ -610,7 +611,7 @@
   var PINNABLE = ['upgrade','artifact','challenge','research'];      // the types of object that can be pinned in the tray
   var CATALOGS = {};
   function loadCatalog(type){
-    if(!CATALOGS[type]) CATALOGS[type]=fetch('assets/data/catalog-'+type+'.json').then(function(r){ if(!r.ok) throw new Error(type); return r.json(); });
+    if(!CATALOGS[type]) CATALOGS[type]=fetch('assets/data/catalog-'+type+'.json', {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(type); return r.json(); });
     return CATALOGS[type];
   }
   function objectFor(ref, A){

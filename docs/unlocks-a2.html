@@ -114,6 +114,7 @@ table.rtab{border-collapse:collapse;width:100%}
 #more .bonus{border-top:1px solid var(--line);padding:8px 0}
 #more .muintro{color:#fff;margin:4px 0 10px}
 #more .muh{display:block;color:#ffd84a;font-size:1.05em;margin-bottom:4px}
+#tip .csep{border-top:1px solid var(--line);margin:5px 0 4px;height:0}
 #more .muh+.more{margin-top:-2px;margin-bottom:2px;font-size:.78em;line-height:1.2}
 #more .muitems{display:grid;grid-template-columns:repeat(auto-fill,88px);gap:6px;margin:6px 0 2px}
 #more .muitems .cell{float:none;width:100%;height:auto;aspect-ratio:1;margin:0}
@@ -889,6 +890,7 @@ nav.tabs .dd-menu .uc-note svg{width:1.3em;height:1.3em}
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
     if(!plain && it.mu) tip.appendChild(ce('div','more',it.mu.note));
+    if(it.cx || it.mu) tip.appendChild(ce('div','csep'));      // a line under the cost, apart from the rest of the popup
     if(it.o.length){
       var rs=[], os=[];
       var st=[];
@@ -1251,7 +1253,7 @@ nav.tabs .dd-menu .uc-note svg{width:1.3em;height:1.3em}
   var PINNABLE = ['upgrade','artifact','challenge','research'];      // the types of object that can be pinned in the tray
   var CATALOGS = {};
   function loadCatalog(type){
-    if(!CATALOGS[type]) CATALOGS[type]=fetch('assets/data/catalog-'+type+'.json').then(function(r){ if(!r.ok) throw new Error(type); return r.json(); });
+    if(!CATALOGS[type]) CATALOGS[type]=fetch('assets/data/catalog-'+type+'.json', {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(type); return r.json(); });
     return CATALOGS[type];
   }
   function objectFor(ref, A){
