@@ -114,7 +114,6 @@ def item(u):
               for b in u['more']] if u.get('more') else None,
         'mn': u.get('more_note'),
         **({'mu': u['mu']} if u.get('mu') else {}),
-        **({'cn': u['cost_note']} if u.get('cost_note') else {}),
         **({'c': u['_cost']} if '_cost' in u else {}),
         **({'cb': [dict(item({'name': c['name'], 'icon': c['icon'], 'description': [dict(q, s=q.get('s')) for q in c['description']], 'sources': [], 'requirements': [],
                                 'conditions': [], 'asc_min': 4, 'asc_max': None, **({'_cost': c['_cost']} if '_cost' in c else {})}), sub=c['note']) for c in u['combos']]} if u.get('combos') else {}),
@@ -243,6 +242,9 @@ _ix = costs.engine_find([_c['name'] for _c in _combo['combos']])
 _cc = costs.engine_costs(list(_ix.values()))
 for _c in _combo['combos']:
     _c['_cost'] = [None if x is None else [int(x[0]) if x[0] < 1e15 and x[0] == int(x[0]) else x[0], [[i, int(v)] for i, v in x[1]]] for x in _cc[_ix[_c['name']]][1]]
+_sp = costs.merc_spell_costs()
+for _u in pages['allegiances']:      # the spell contracts: the coins of the spell bought (the engine asks the contract itself, which is free)
+    if _u['name'] in _sp: _u['_cost'] = [[int(x) if x < 1e15 and x == int(x) else x, []] for x in _sp[_u['name']]['coins']]
 COIN_NAMES = costs.names()      # the game's names: the main currency of each Ascension, the Faction Coin of each faction
 
 UNION_PICK = {9: 4, 10: 5, 12: 6}      # Dwarf: Order, Drow: Chaos, Dragon: Balance

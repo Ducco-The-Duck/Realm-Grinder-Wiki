@@ -139,10 +139,17 @@ h2 small{font-weight:400;color:var(--muted);margin-left:8px}
 #more header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;background:var(--card);padding:6px 0}
 #more h3{margin:0;font-size:1.1rem}
 #more .bonus{border-top:1px solid var(--line);padding:8px 0}
-#more .mutab{border-collapse:collapse;margin:4px 0;width:100%}
-#more .mutab th,#more .mutab td{text-align:right;padding:2px 10px 2px 0;font-weight:normal}
+#more .muintro{color:#fff;margin:4px 0 10px}
+#more .mutier{background:var(--cell);border:1px solid var(--line);border-radius:6px;padding:8px 12px 10px;margin:0 0 10px}
+#more .mutier>b{display:block;color:#ffd84a;font-size:1.05em;margin-bottom:4px}
+#more .mutab{border-collapse:collapse;margin:2px 0;width:100%}
+#more .mutab th,#more .mutab td{text-align:right;padding:3px 12px 3px 0;font-weight:normal}
+#more .mutab th:last-child,#more .mutab td:last-child{padding-right:0}
 #more .mutab th:first-child,#more .mutab td:first-child{text-align:left}
-#more .mutab th{color:var(--muted,inherit);font-size:.85em}
+#more .mutab th{color:var(--muted);font-size:.8em;border-bottom:1px solid var(--line)}
+#more .mutab td{border-top:1px solid var(--line)}
+#more .mutab tr:nth-child(2) td{border-top:0}
+#more .mutab td:first-child{font-weight:700}
 #more .rtab{display:grid;grid-template-columns:max-content 1fr;border-top:1px solid var(--line)}
 #more .rtab>.d,#more .rtab>.bonus{border-top:0;border-bottom:1px solid var(--line);padding:6px 0}
 #more .rtab>.d{color:var(--accent);font-weight:700;white-space:nowrap;padding-right:14px;text-align:right}
@@ -688,7 +695,7 @@ popups are always the base values <i>v</i>.</div>
     var parts=[];
     if(c[0]>0) parts.push(cnum(c[0])+' '+coins[0][asc]);
     c[1].forEach(function(f){ parts.push(cnum(f[1])+' '+coins[1][f[0]]+(f[1]===1 ? ' Coin' : ' Coins')); });
-    return 'Cost: '+(parts.length ? parts.join(', ') : 'Free')+(u.cn ? ' ('+cnum(u.cn)+' Faction Coins associated with the faction whose spell you want to buy)' : '');
+    return 'Cost: '+(parts.length ? parts.join(', ') : 'Free');
   }
   function placeTip(anchor, clamp){      // show #tip above the anchor (below when there is no room), its arrow under the anchor; clamp: also keep it inside the window at the bottom
     var tip=document.getElementById('tip');
@@ -776,7 +783,7 @@ popups are always the base values <i>v</i>.</div>
     var ct=upgCostText(it, ASC, COINS); if(ct) tip.appendChild(ce('div','cost',ct));      // right below the name, faded
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
-    if(!plain && it.mu) tip.appendChild(ce('div','more','Click for Mercenary Upgrade Faction Coin costs'));
+    if(!plain && it.mu) tip.appendChild(ce('div','more',it.mu.note));
     if(it.o.length){
       var rs=[], os=[];
       var st=[];
@@ -838,16 +845,16 @@ popups are always the base values <i>v</i>.</div>
     });
     more.classList.add('open'); document.getElementById('moreclose').focus();
   }
-  function upgMercCosts(it, coins){      // the window of the Mercenary Upgrade: the Faction Coins each of the 16 takes, a section for each tier of upgrades (it.mu = {tiers: [{t, rows: [{k, own, dragon, astral}]}], align: [[tier, cost]]})
-    var more=document.getElementById('more'), body=document.getElementById('morebody'); document.getElementById('moretitle').textContent=it.n+' Faction Coin costs'; body.textContent='';
-    body.appendChild(ce('div','more','What each Mercenary Upgrade takes for the upgrade you buy with it. An upgrade of a faction with two coins (Titan, Druid, Faceless, Archon, Djinn and Makers) takes this amount of each of the two; a Dragon upgrade takes it of both '+coins[1][9]+' and '+coins[1][10]+' Coins.'));
-    it.mu.tiers.forEach(function(tr){
-      var blk=ce('div','bonus'), tab=ce('table','mutab'), hd=ce('tr');
-      blk.appendChild(ce('b',null,'Tier '+tr.t+' upgrades'));
-      ['Mercenary Upgrade','Faction upgrade','Dragon upgrade','Astral upgrade'].forEach(function(h){ hd.appendChild(ce('th',null,h)); }); tab.appendChild(hd);
-      tr.rows.forEach(function(r){ var row=ce('tr'); [r.k,cnum(r.own),cnum(r.dragon),cnum(r.astral)].forEach(function(v){ row.appendChild(ce('td',null,String(v))); }); tab.appendChild(row); });
+  function upgMercCosts(it, coins){      // the window of the Mercenary Upgrade and of the spell contracts: Faction Coin costs in sections (it.mu = {title, intro, sections: [{h, head, rows, foot}]}; a number in a row is a cost)
+    var mu=it.mu, more=document.getElementById('more'), body=document.getElementById('morebody'); document.getElementById('moretitle').textContent=mu.title; body.textContent='';
+    body.appendChild(ce('div','muintro',mu.intro));
+    mu.sections.forEach(function(s){
+      var blk=ce('div','mutier'), tab=ce('table','mutab'), hd=ce('tr');
+      blk.appendChild(ce('b',null,s.h));
+      s.head.forEach(function(h){ hd.appendChild(ce('th',null,h)); }); tab.appendChild(hd);
+      s.rows.forEach(function(r){ var row=ce('tr'); r.forEach(function(v){ row.appendChild(ce('td',null,typeof v==='number' ? cnum(v) : v)); }); tab.appendChild(row); });
       blk.appendChild(tab);
-      if(tr.t===4 && it.mu.align) blk.appendChild(ce('div','more','Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction (your alignment), for '+it.mu.align.map(function(a){ return cnum(a[1]); }).join(', ').replace(/, ([^,]*)$/,' or $1')+' Faction Coins.'));
+      if(s.foot) blk.appendChild(ce('div','more',s.foot));
       body.appendChild(blk);
     });
     more.classList.add('open'); document.getElementById('moreclose').focus();

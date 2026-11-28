@@ -397,20 +397,28 @@ def facility_check(verbose=False):
 
 # ---- the Mercenary Upgrades: the Faction Coins each of the 16 costs (the class's static cost method, run in the engine) ---------------------------------------
 def merc_spell_costs():
-    """{'Mercenary Magic Contract': Faction Coins of the faction whose spell is bought (each of its coins), 'Mercenary Sorcery Contract': the same}: the contract class's static cost method (the slot 0 is the first spell, 1 the second), run in the engine"""
+    """{'Mercenary Magic Contract': {'own': Faction Coins of the faction whose spell is bought (each of its coins), 'dragon': of each of a Dragon spell's two coins, 'astral': of each of an astral spell's two coins,
+    'coins': [the coins the spell costs at Ascension 0 to MAXA]}, 'Mercenary Sorcery Contract': the same}: the contract class's static methods (slot 0 is the first spell, 1 the second), run in the engine"""
     import json, quickjs
     names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
     J = lambda t: names[t]
     ctx = quickjs.Context()
     ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
-    prog = """(function () { var C = __CLS, out = [];
-  for (var m = 0; m <= 1; m++) { C.__SLOT = m; var row = []; for (var c = 0; c <= 15; c++) { var v = Math.round(C.__COST({ __FAC: 0 }, c)); if (v) row.push([c, v]); } out.push(row); }
+    prog = """(function () { var C = __CLS, G = __G, out = [];
+  for (var m = 0; m <= 1; m++) { C.__SLOT = m; var o = { f: {}, coins: [] };
+    [0, 12, 13].forEach(function (f) { var row = []; for (var c = 0; c <= 15; c++) { var v = Math.round(C.__COST({ __FAC: f }, c)); if (v) row.push([c, v]); } o.f[f] = row; });
+    for (var a = 0; a <= __MAXA; a++) { G.__ASC = a; o.coins.push(C.__COINS({ __FAC: 0 })); }
+    out.push(o); }
   return JSON.stringify(out); })()"""
-    for k, v in (('__CLS', J('§;!D§')), ('__SLOT', J('§9![§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§'))):
+    for k, v in (('__CLS', J('§;!D§')), ('__SLOT', J('§9![§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§')), ('__G', J('§8G§')), ('__ASC', J('§,P§')), ('__COINS', J('§2]§')), ('__MAXA', str(MAXA))):
         prog = prog.replace(k, v)
-    rows = json.loads(ctx.eval(prog))
-    assert all(len(r) == 1 and r[0][0] == 0 for r in rows), rows      # a Fairy spell: the Fairy coin only
-    return {'Mercenary Magic Contract': rows[0][0][1], 'Mercenary Sorcery Contract': rows[1][0][1]}
+    res = json.loads(ctx.eval(prog))
+    out = {}
+    for name, r in zip(('Mercenary Magic Contract', 'Mercenary Sorcery Contract'), res):
+        for f, want in (('0', [0]), ('12', [9, 10]), ('13', [2, 4])):
+            assert [c_ for c_, _ in r['f'][f]] == want and len({v_ for _, v_ in r['f'][f]}) == 1, (name, f, r['f'][f])
+        out[name] = {'own': r['f']['0'][0][1], 'dragon': r['f']['12'][0][1], 'astral': r['f']['13'][0][1], 'coins': r['coins']}
+    return out
 
 
 def merc_upgrade():

@@ -14726,17 +14726,53 @@
 "tier_no": null,
 "cost": {
 "coins": [
-0,
-0,
-0,
-0,
-0
+5e+58,
+0.0,
+0.0,
+0.0,
+0.0
 ],
 "fc": {},
 "fc_a4": {},
 "free_start": false
 },
-"cost_note": 5000,
+"mu": {
+"title": "Spell Faction Coin costs",
+"note": "Click for spell faction coin costs",
+"intro": "The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.",
+"sections": [
+{
+"h": "Mercenary Magic Contract",
+"head": [
+"Faction spell",
+"Dragon spell",
+"Astral spell"
+],
+"rows": [
+[
+5000.0,
+10000.0,
+1e+30
+]
+]
+},
+{
+"h": "Mercenary Sorcery Contract",
+"head": [
+"Faction spell",
+"Dragon spell",
+"Astral spell"
+],
+"rows": [
+[
+250000.0,
+1000000.0,
+1e+38
+]
+]
+}
+]
+},
 "asc_not": [
 2,
 4
@@ -15049,17 +15085,53 @@
 "tier_no": null,
 "cost": {
 "coins": [
-0,
-0,
-0,
-0,
-0
+5e+75,
+0.0,
+0.0,
+0.0,
+0.0
 ],
 "fc": {},
 "fc_a4": {},
 "free_start": false
 },
-"cost_note": 250000,
+"mu": {
+"title": "Spell Faction Coin costs",
+"note": "Click for spell faction coin costs",
+"intro": "The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.",
+"sections": [
+{
+"h": "Mercenary Magic Contract",
+"head": [
+"Faction spell",
+"Dragon spell",
+"Astral spell"
+],
+"rows": [
+[
+5000.0,
+10000.0,
+1e+30
+]
+]
+},
+{
+"h": "Mercenary Sorcery Contract",
+"head": [
+"Faction spell",
+"Dragon spell",
+"Astral spell"
+],
+"rows": [
+[
+250000.0,
+1000000.0,
+1e+38
+]
+]
+}
+]
+},
 "asc_not": [
 2,
 4
@@ -26830,7 +26902,7 @@
 "id": 486.5,
 "description": [
 {
-"text": "You can purchase a tier 1 upgrade from any faction for an increased price.",
+"text": "You can purchase upgrades from any faction at an increased price.",
 "formulas": [],
 "s": null
 }
@@ -26866,137 +26938,151 @@
 "free_start": false
 },
 "mu": {
-"tiers": [
+"title": "Mercenary Upgrade Faction Coin costs",
+"note": "Click for Mercenary Upgrade Faction Coin costs",
+"intro": "The upgrade costs are given in faction coins; the types needed are the types associated with the faction whose upgrade you wish to buy.",
+"sections": [
 {
-"t": 1,
-"rows": [
-{
-"k": 1,
-"own": 1000.0,
-"dragon": 1000000.0,
-"astral": 1e+33
-},
-{
-"k": 2,
-"own": 5000.0,
-"dragon": 100000000.0,
-"astral": 1e+36
-},
-{
-"k": 3,
-"own": 15000.0,
-"dragon": 10000000000.0,
-"astral": 1e+39
-},
-{
-"k": 4,
-"own": 32000.0,
-"dragon": 1000000000000.0,
-"astral": 1e+42
-}
-]
-},
-{
-"t": 2,
-"rows": [
-{
-"k": 5,
-"own": 8000.0,
-"dragon": 1000000.0,
-"astral": 1e+33
-},
-{
-"k": 6,
-"own": 45000.0,
-"dragon": 100000000.0,
-"astral": 1e+36
-},
-{
-"k": 7,
-"own": 124000.0,
-"dragon": 10000000000.0,
-"astral": 1e+39
-},
-{
-"k": 8,
-"own": 256000.0,
-"dragon": 1000000000000.0,
-"astral": 1e+42
-}
-]
-},
-{
-"t": 3,
-"rows": [
-{
-"k": 9,
-"own": 27000.0,
-"dragon": 1000000.0,
-"astral": 1e+33
-},
-{
-"k": 10,
-"own": 152000.0,
-"dragon": 100000000.0,
-"astral": 1e+36
-},
-{
-"k": 11,
-"own": 420000.0,
-"dragon": 10000000000.0,
-"astral": 1e+39
-},
-{
-"k": 12,
-"own": 864000.0,
-"dragon": 1000000000000.0,
-"astral": 1e+42
-}
-]
-},
-{
-"t": 4,
-"rows": [
-{
-"k": 13,
-"own": 64000.0,
-"dragon": 1000000.0,
-"astral": 1e+33
-},
-{
-"k": 14,
-"own": 362000.0,
-"dragon": 100000000.0,
-"astral": 1e+36
-},
-{
-"k": 15,
-"own": 997000.0,
-"dragon": 10000000000.0,
-"astral": 1e+39
-},
-{
-"k": 16,
-"own": 2048000.0,
-"dragon": 1000000000000.0,
-"astral": 1e+42
-}
-]
-}
+"h": "Tier 1 upgrades",
+"head": [
+"Mercenary Upgrade",
+"Faction upgrade",
+"Dragon upgrade",
+"Astral upgrade"
 ],
-"align": [
+"rows": [
 [
-1,
-1000.0
+"1",
+1000.0,
+1000000.0,
+1e+33
 ],
 [
-2,
-8000.0
+"2",
+5000.0,
+100000000.0,
+1e+36
 ],
 [
-3,
-27000.0
+"3",
+15000.0,
+10000000000.0,
+1e+39
+],
+[
+"4",
+32000.0,
+1000000000000.0,
+1e+42
 ]
+]
+},
+{
+"h": "Tier 2 upgrades",
+"head": [
+"Mercenary Upgrade",
+"Faction upgrade",
+"Dragon upgrade",
+"Astral upgrade"
+],
+"rows": [
+[
+"5",
+8000.0,
+1000000.0,
+1e+33
+],
+[
+"6",
+45000.0,
+100000000.0,
+1e+36
+],
+[
+"7",
+124000.0,
+10000000000.0,
+1e+39
+],
+[
+"8",
+256000.0,
+1000000000000.0,
+1e+42
+]
+]
+},
+{
+"h": "Tier 3 upgrades",
+"head": [
+"Mercenary Upgrade",
+"Faction upgrade",
+"Dragon upgrade",
+"Astral upgrade"
+],
+"rows": [
+[
+"9",
+27000.0,
+1000000.0,
+1e+33
+],
+[
+"10",
+152000.0,
+100000000.0,
+1e+36
+],
+[
+"11",
+420000.0,
+10000000000.0,
+1e+39
+],
+[
+"12",
+864000.0,
+1000000000000.0,
+1e+42
+]
+]
+},
+{
+"h": "Tier 4 upgrades",
+"head": [
+"Mercenary Upgrade",
+"Faction upgrade",
+"Dragon upgrade",
+"Astral upgrade"
+],
+"rows": [
+[
+"13",
+64000.0,
+1000000.0,
+1e+33
+],
+[
+"14",
+362000.0,
+100000000.0,
+1e+36
+],
+[
+"15",
+997000.0,
+10000000000.0,
+1e+39
+],
+[
+"16",
+2048000.0,
+1000000000000.0,
+1e+42
+]
+],
+"foot": "Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction (your alignment), for 1,000, 8,000 or 27,000 Faction Coins."
+}
 ]
 },
 "asc_not": [

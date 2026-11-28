@@ -942,24 +942,33 @@ for items_ in by_cat.values():
                 or any('Dragon as your prestige faction' in c_ for c_ in u['conditions']):
             if (u['asc_min'] or 0) < 1: u['asc_min'] = 1
 
-# the Mercenary Upgrades (the game makes 16 of one class): one object stands for all of them, with the game's text of the first one and a window with the Faction
-# Coins each of the 16 takes (run in the engine); the Magic Contract (a spell of any faction) sits with it in the first contract's row
+# the Mercenary Upgrades (the game makes 16 of one class): one object stands for all of them, with a window with the Faction Coins each of the 16 takes (run in the
+# engine); the two spell contracts (a spell of any faction) have a window of their own, and sit with it in the row of the contract they need
 import costs as _costs
 _mu = _costs.merc_upgrade()
 _spell = _costs.merc_spell_costs()
 _rnd = lambda v_: float('%.10g' % v_)
 for u in by_cat['allegiances']:
-    if u['name'] in _spell:      # the Magic Contract is there from the first contract, the Sorcery Contract needs the third; the Faction Coins of the spell bought are named in the cost
+    if u['name'] in _spell:
         u['sources'] = [{'kind': 'Upgrade', 'name': 'Mercenary First Contract' if u['name'] == 'Mercenary Magic Contract' else 'Mercenary Third Contract'}]
-        u['cost_note'] = _spell[u['name']]
+        u['mu'] = {'title': 'Spell Faction Coin costs', 'note': 'Click for spell faction coin costs',
+                   'intro': 'The spell costs are given in faction coins; the types needed are the types associated with the faction whose spell you wish to buy.',
+                   'sections': [{'h': n_, 'head': ['Faction spell', 'Dragon spell', 'Astral spell'], 'rows': [[_rnd(_spell[n_][k_]) for k_ in ('own', 'dragon', 'astral')]]}
+                                for n_ in ('Mercenary Magic Contract', 'Mercenary Sorcery Contract')]}
+        u['cost']['coins'] = [_rnd(c_) for c_ in _spell[u['name']]['coins']]      # the coins of the spell bought (free from Ascension 1)
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
-    'description': [{'text': _mu['text'], 'formulas': [], 's': None}],
+    'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16
     'sources': [{'kind': 'Upgrade', 'name': 'Mercenary First Contract'}], 'requirements': [], 'conditions': [], 'undecoded': [],
     'asc_min': None, 'asc_max': None, 'group': None, 'tier': -1, 'building': None, 'faction': 11, 'akind': 'perk', 'perk': None, 'tier_no': None,
     'cost': {'coins': [0, 0, 0, 0, 0], 'fc': {}, 'fc_a4': {}, 'free_start': False},
-    'mu': {'tiers': [{'t': t_['t'], 'rows': [{k_: (_rnd(v_) if k_ != 'k' else v_) for k_, v_ in r_.items()} for r_ in t_['rows']]} for t_ in _mu['tiers']],
-           'align': [[u_, _rnd(c_)] for u_, c_ in _mu['align']]},
+    'mu': {'title': 'Mercenary Upgrade Faction Coin costs', 'note': 'Click for Mercenary Upgrade Faction Coin costs',
+           'intro': 'The upgrade costs are given in faction coins; the types needed are the types associated with the faction whose upgrade you wish to buy.',
+           'sections': [dict({'h': 'Tier %d upgrades' % t_['t'], 'head': ['Mercenary Upgrade', 'Faction upgrade', 'Dragon upgrade', 'Astral upgrade'],
+                              'rows': [[str(r_['k']), _rnd(r_['own']), _rnd(r_['dragon']), _rnd(r_['astral'])] for r_ in t_['rows']]},
+                             **({'foot': 'Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction '
+                                         '(your alignment), for ' + ', '.join(f'{_rnd(c_):,.0f}' for _, c_ in _mu['align'][:-1]) + ' or ' + f"{_rnd(_mu['align'][-1][1]):,.0f}" + ' Faction Coins.'} if t_['t'] == 4 else {}))
+                        for t_ in _mu['tiers']]},
 })
 
 # nobody can play as a Mercenary at Ascension 2 or 4 (Mercenary First Contract cannot be bought then), so the upgrades of the
