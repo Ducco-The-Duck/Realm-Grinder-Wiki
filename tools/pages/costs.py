@@ -495,3 +495,29 @@ def round_table_tiers():
     for k, v in (('__CLS', J('§=!i§')), ('__CAP', J('§8"5§')), ('__G', J('§8G§')), ('__ASC', J('§,P§')), ('__MAXA', str(MAXA))):
         prog = prog.replace(k, v)
     return {int(k): v for k, v in json.loads(ctx.eval(prog)).items()}
+
+
+def merc_union_costs():
+    """{'base': coins of a Union of a base faction, 'prestige': of Dwarf, Drow or Dragon, 'astral': of an astral faction, 'fc': Faction Coins of each of the faction's coins, 'mult': the research budget per upgrade bought,
+    'text': the game's text, 'budget_text': its research budget line}: the Mercenary Union Contract's static cost methods run in the engine, the strings read from the class"""
+    import json, quickjs
+    names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
+    J = lambda t: names[t]
+    ctx = quickjs.Context()
+    ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
+    prog = """(function () { var C = __CLS, out = {};
+  [['base', 0], ['prestige', 9], ['prestige', 12], ['prestige', 10], ['astral', 13], ['astral', 14], ['astral', 15]].forEach(function (p) {
+    var v = C.__COINS({ __FAC: p[1] }); if (out[p[0]] !== undefined && out[p[0]] !== v) throw 'two amounts'; out[p[0]] = v; });
+  var row = []; for (var c = 0; c <= 15; c++) { var v = Math.round(C.__COST({ __FAC: 0 }, c)); if (v) row.push([c, v]); } out.fc = row;
+  return JSON.stringify(out); })()"""
+    for k, v in (('__CLS', J('§,"0§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§')), ('__COINS', J('§2]§'))):
+        prog = prog.replace(k, v)
+    res = json.loads(ctx.eval(prog))
+    assert [c_ for c_, _ in res['fc']] == [0], res['fc']
+    res['fc'] = res['fc'][0][1]
+    t = open(os.path.join(SCRIPTS, '§!%3F§', '§,%220§.as'), encoding='utf8').read()
+    one = lambda pat: re.search(pat, t).group(1)
+    res['mult'] = int(one(r'== 0 \? 0 : (\d+) \* '))
+    res['text'] = one(r'_\("(You can purchase one Union Power from any faction[^"]*)"')
+    res['budget_text'] = one(r'_\("(Increase Research budget in each branch based on the faction of upgrades purchased\.) \(\+%0\)"')
+    return res

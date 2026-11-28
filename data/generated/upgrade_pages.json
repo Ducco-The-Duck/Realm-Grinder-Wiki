@@ -15213,6 +15213,91 @@
 ]
 },
 {
+"name": "Mercenary Union Contract",
+"icon": "MercenaryUnionContract",
+"order": 512,
+"id": 512,
+"description": [
+{
+"text": "You can purchase one Union Power from any faction, provided you meet the requisites. You will not be able to change it during the current Era.",
+"formulas": [],
+"s": null
+},
+{
+"text": "Ascension 3: Increase Research budget in each branch based on the faction of upgrades purchased.",
+"s": null,
+"formulas": [
+{
+"latex": "v = 400 \\cdot N",
+"vars": [
+{
+"symbol": "N",
+"text": "Upgrades you have bought from the faction of the Union Power you picked"
+}
+],
+"label": "Research budget",
+"shown": true
+}
+]
+}
+],
+"sources": [],
+"requirements": [
+"Quest Artifact: Obsidian Crown"
+],
+"conditions": [
+"being at Reincarnation 170 or higher"
+],
+"undecoded": [],
+"asc_min": 3,
+"asc_max": null,
+"group": null,
+"tier": -1,
+"building": null,
+"faction": 11,
+"akind": "perk",
+"perk": null,
+"tier_no": 4,
+"cost": {
+"coins": [
+0,
+0,
+0,
+0,
+0
+],
+"fc": {},
+"fc_a4": {},
+"free_start": false
+},
+"cx": [
+[
+"Union of a base faction",
+1e+105,
+"@"
+],
+[
+"Union of Dwarf, Drow or Dragon",
+1e+113,
+"@"
+],
+[
+"Union of an astral faction",
+1e+121,
+"@"
+],
+[
+"Of the picked faction",
+1e+60,
+"Faction Coins"
+]
+],
+"asc_not": [
+2,
+4
+]
+},
+{
 "name": "Enchanted Field Quest",
 "icon": "UniqueFairyQuest",
 "order": 538,

@@ -744,8 +744,8 @@ the base values <i>v</i>.</div>
     var tip=document.getElementById('tip');
     tip.className='upg'; tip.textContent='';
     tip.appendChild(ce('b','t',it.n));
-    var ct=upgCostText(it, ASC, COINS); if(ct) tip.appendChild(ce('div','cost',ct));      // right below the name, faded
-    if(it.cx){ tip.appendChild(ce('div','cost','Cost:')); it.cx.forEach(function(x){ tip.appendChild(ce('div','cost',x[0]+': '+cnum(x[1])+' Faction Coins')); }); }      // several costs, one to a line (the Mercenary Upgrades)
+    var ct=upgCostText(it, ASC, COINS); if(ct && !it.cx) tip.appendChild(ce('div','cost',ct));      // right below the name, faded
+    if(it.cx){ tip.appendChild(ce('div','cost','Cost:')); it.cx.forEach(function(x){ tip.appendChild(ce('div','cost',x[0]+': '+cnum(x[1])+' '+(x[2]==='@' ? COINS[0][ASC] : (x[2]||'Faction Coins')))); }); }      // several costs, one to a line (the Mercenary Upgrades)
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
     if(!plain && it.mu) tip.appendChild(ce('div','more',it.mu.note));

@@ -265,7 +265,7 @@ def faction_upgrades():
         rows = [[u['name']] for u in tiers]
         for u in mine:
             if u['akind'] != 'perk': continue
-            r = (u['perk'] - 1) // 3 if u['perk'] else next(i for i, t in enumerate(tiers) if u['sources'] and u['sources'][0]['name'] == t['name'])      # the perks come three to a tier (the Mercenary ones name their contract)
+            r = (u['perk'] - 1) // 3 if u['perk'] else 3 if u['name'] == 'Mercenary Union Contract' else next(i for i, t in enumerate(tiers) if u['sources'] and u['sources'][0]['name'] == t['name'])      # the perks come three to a tier (the Mercenary ones name their contract)
             rows[r].append(u['name'])
         one = lambda k: next((u['name'] for u in mine if u['akind'] == k), None)
         sp = next((re.sub('^having the spell ', '', c) for u in mine if u['akind'] == 'spell' for c in u['conditions']), None)      # the spell the faction's spell upgrade belongs to

@@ -666,7 +666,7 @@ COST_AMOUNTS = {
     'Goblin Bloodline': [('Reduce all building cost multipliers.', 'Reduce all building cost multipliers. (-0.01 each)')],
     'Titan Perk 1': [('building cost multiplier and increase', 'building cost multiplier (-0.02 each) and increase')],
 }      # name -> text replacements: the amount each cost multiplier is lowered by (read from the production code)
-MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract', 'Mercenary Sorcery Contract'}      # the Mercenary faction upgrades (one per alignment)
+MERC_PERKS = {'Trade Lords', 'Holy Crusaders', 'Heresiarchs', 'Mercenary Magic Contract', 'Mercenary Sorcery Contract', 'Mercenary Union Contract'}      # the Mercenary faction upgrades (one per alignment)
 ALEG_NAME = {0: 'Fairy', 1: 'Elf', 2: 'Angel', 3: 'Goblin', 4: 'Undead', 5: 'Demon', 6: 'Titan', 7: 'Druid', 8: 'Faceless',
              9: 'Dwarf', 10: 'Drow', 11: 'Mercenary', 12: 'Dragon', 13: 'Archon', 14: 'Djinn', 15: 'Makers'}
 
@@ -989,6 +989,19 @@ for u in by_cat['allegiances']:
         u['description'] = [dict(u['description'][0], s=None), {'text': _ASC3 + _tx['budget_spell_text'], 'formulas': [_budget_formula], 's': None}]
     if u['name'] in ('Mercenary First Contract', 'Mercenary Fourth Contract'):      # the Research budget of Ascension 3
         u['description'].append({'text': _ASC3 + _tx['budget_each'].replace('%0', str(_tx['budget_first' if 'First' in u['name'] else 'budget_fourth'])), 'formulas': [], 's': None})
+_un = _costs.merc_union_costs()
+for u in by_cat['allegiances']:      # the Mercenary Union Contract: one Union Power of any faction; in the Fourth Contract's row, with the Obsidian Crown as its requirement
+    if u['name'] != 'Mercenary Union Contract': continue
+    u['sources'] = []      # (no contract is needed: the code asks for Mercenary, the Duel and the Crown; the Factions page puts it in the Fourth Contract's row)
+    u['requirements'] = ['Quest Artifact: Obsidian Crown']
+    u['conditions'] = ['being at Reincarnation 170 or higher']      # the class's test (and Ascension 3, the Mercenary Duel)
+    u['asc_min'] = 3
+    u['description'] = [{'text': _un['text'], 'formulas': [], 's': None},
+                        {'text': _ASC3 + _un['budget_text'], 's': None, 'formulas': [{
+                            'latex': r'v = %d \cdot N' % _un['mult'],
+                            'vars': [{'symbol': 'N', 'text': 'Upgrades you have bought from the faction of the Union Power you picked'}], 'label': 'Research budget', 'shown': True}]}]
+    u['cx'] = [['Union of a base faction', _rnd(_un['base']), '@'], ['Union of Dwarf, Drow or Dragon', _rnd(_un['prestige']), '@'], ['Union of an astral faction', _rnd(_un['astral']), '@'],
+               ['Of the picked faction', _rnd(_un['fc']), 'Faction Coins']]
 by_cat['allegiances'].append({
     'name': 'Mercenary Upgrade', 'icon': _mu['icon'], 'order': 486.5, 'id': 486.5,
     'description': [{'text': 'You can purchase upgrades from any faction at an increased price.', 'formulas': [], 's': None}],      # the game's text of Mercenary Upgrade 1 names tier 1; the wiki's object stands for all 16
