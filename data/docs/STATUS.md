@@ -5,8 +5,7 @@ Only these need checking; remove an item from the open list when it is settled.
 
 1. **Formula disagreements** (open ones: `data/docs/FORMULA_MISMATCHES.md`, resolved ones: `data/docs/FORMULA_MISMATCHES_RESOLVED.md`; code against older sources; the wiki shows the code, which is probably right; each needs the
    in-game tooltip value). Object, then where it is on the wiki:
-   - **Artificial Currency (Makers challenge 2), Tax Collection increase:** the code uses the natural logarithm, the older sources log10. Challenges
-     page. Code checked, not confirmed in game.
+   - None open at the moment.
 2. **Upgrade page verification** (the user checks the upgrade pages in game; built from code until then):
    - **Magic upgrades, Mercenary-only entries** (Round Table, Dark Covenant, Secret Exchange): unchecked because the user has
      not reached them. Arcane Brilliance is left for the Spells item.

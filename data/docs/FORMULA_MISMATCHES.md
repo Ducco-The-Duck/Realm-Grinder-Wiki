@@ -7,7 +7,6 @@ different even when the code turns out to be right. The open ones are also liste
 
 | Object | Where on the wiki | Last documented version | Code (shown on the wiki) | Status |
 |---|---|---|---|---|
-| Artificial Currency (Makers challenge 2), Tax Collection increase | Challenges page | log10 | ln (the code uses the natural logarithm) | Open: code checked, not confirmed in game |
 
 Not mismatches (agree with the older sources): First Iron Fragment, Wall Chunk, Mathematician, Folgoration (A12250), Spark of
 Life's Faction Coin find chance, and the other lore artifacts listed as confirmed in `INFERENCES.md` (apart from cleanup terms
