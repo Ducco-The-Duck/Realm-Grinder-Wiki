@@ -3,11 +3,13 @@
 What is still open, and what has been resolved. (`INFERENCES.md` keeps the notation, the stat arrays, the helper tables and the other decoding notes.)
 Only these need checking; remove an item from the open list when it is settled.
 
+**State (2026-11-28):** the user considers the wiki complete for what it was meant to be. What is still open below needs game progress (Mercenaries at Ascension 3) or more checking against the game; nothing else is planned. A builds page is an idea for later, and the wiki is to be updated when the next major game update comes (see `tools/UPDATING.md`).
+
 1. **Formula disagreements** (open ones: `data/docs/FORMULA_MISMATCHES.md`, resolved ones: `data/docs/FORMULA_MISMATCHES_RESOLVED.md`; code against older sources; the wiki shows the code, which is probably right; each needs the
    in-game tooltip value). Object, then where it is on the wiki:
    - None open at the moment.
 2. **Upgrade page verification** (the user checks the upgrade pages in game; built from code until then):
-   - **Magic upgrades, Mercenary-only entries** (Round Table, Dark Covenant, Secret Exchange): unchecked because the user has
+   - **Magic upgrades, Mercenary-only entries** (Round Table, Dark Covenant, Secret Exchange): unchecked because the user has The Round Table now names its tier cap at Ascension 3 (99) and the Round Table and Dark Covenant mark their extra-upgrade line "Ascension 1:" (from the code).
      not reached them. Arcane Brilliance is left for the Spells item.
    - **Secret and Misc upgrades pages:** to be checked as a whole (what was confirmed so far is under Resolved).
    - **Allegiances upgrades** (treaty tiers and the twelve faction upgrades per faction; built from code, unchecked; prices are
@@ -23,11 +25,11 @@ Only these need checking; remove an item from the open list when it is settled.
        number in the text, the Advanced Heritages, bloodlines, Burning Abyss, Wyrm's Den. The earlier doubtful readings (the Tax Collection worth, the Magical Circuit digit sum, the Burning Abyss digit rule) were
        explained by the user and the texts reworded. Not given a formula: Seraphim Wings' extra
        terms, the Mercenary-only variants of Evolutive Mutation and Deep Memory.
-     - **Green Fingers Discount** has its formula now (read from the code; what the variables stand for is inferred, see INFERENCES): not confirmed in game.
+     - **Green Fingers Discount** (`D = P + A (1 + 0.01 t^0.8)`, read from the code): the user's test in game confirmed that the time term multiplies only the assistants' part, not the buildings' part (the patch notes put it on everything; that is wrong for 4.3.16, see `FORMULA_MISMATCHES_RESOLVED.md`), and that one assistant at click value 1 adds 0.05 x (1 + 0.01 t^0.8). Still open: with one farm (shown as 2 coins/s) the game's Discount value was 2.72, 1.36 times the shown production. The permanent event bonus (+25% building production) does not explain it alone (a further factor of about 1.09 is missing), so it is unknown what P includes. The page calls P "building production per second" and leaves the unit of A unnamed.
      - Iron Flight counts spell *effects* on Iron Strongholds (a spell with two effects counts twice): confirmed by the user's tooltip.
      - Heritages and Advanced Heritages (including the multiplier `m` and the Mercenary Badge) were confirmed by the user.
      - Bloodlines, Lineages with their perks, and the Artifact Sets were checked in the game by the user (the first value of Druid Perk 4 was confirmed by a community member).
-     - Mercenary Upgrades 1-16, Remnants and the Mercenary contracts' extras are still not covered. Each individual faction upgrade is still to be checked.
+     - **Mercenary Upgrade object and contracts** (Mercenary Upgrades 1-16 as one object with a window of their Faction Coin costs, the Magic, Sorcery, Union and Building Contracts, and the Ascension 3 Research budget lines of the First, Fourth, Magic, Sorcery and Union Contracts): added from the code and unchecked in game (the user has not reached Ascension 3). Not covered: Remnants. Each individual faction upgrade is still to be checked.
 3. **Unlocks page** (all mechanic unlocks): Fragment of a Titan Statue, Druidic Runestone, Octopus Shaped Spine, Passage to the Underworld (Misc upgrades, not exported yet) set the hidden Archeology Titan/Druid/Faceless/Underworld flags that gate those factions; the allegiance pages already name them as "Upgrade: ...".
    - **Excavations section on the Mechanics page** (cost, resets, Ruby depths, Faction Coins; read from the code, unchecked in game): the Faction Coin formula leaves out the bonuses of Iron Grip, Draconstellation, The Architect and That Excavated Quickly, and the season 4 Ancient Egg that replaces the first price is left out (event).
    - **Buildings page** (11 base buildings, base production, cost formula and the list of cost reductions; read from the code, unchecked in game): the reductions that apply only to unique buildings (Bribing (E135)) are left out; the Hall of Legends production is multiplied by the trophies you have unlocked (meaning of the counter is inferred, see INFERENCES); the production of the other buildings is the per-tick value of the code times 30. Unique buildings replace a building when the Ascension and alignment filters match (first uniques from Ascension 0, second ones, astral ones and Mercenary ones as in the upgrade data; Dragon and Mercenary from Ascension 1); the unique upgrade formula is copied from the Upgrades data, without its Ascension penalty marks, and its faction blurb is generated.
