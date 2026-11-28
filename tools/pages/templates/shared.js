@@ -246,6 +246,7 @@
     var ct=upgCostText(it, ASC, COINS); if(ct) tip.appendChild(ce('div','cost',ct));      // right below the name, faded
     if(it.sub) tip.appendChild(ce('div','more',it.sub));
     if(!plain && (it.m || it.bl || it.lg || it.lp || it.st || it.cb)) tip.appendChild(ce('div','more','Click for more info'));
+    if(!plain && it.mu) tip.appendChild(ce('div','more','Click for Mercenary Upgrade Faction Coin costs'));
     if(it.o.length){
       var rs=[], os=[];
       var st=[];
@@ -303,6 +304,20 @@
       }
       blk.appendChild(ce('span','lbl','Unlock requirement'));
       blk.appendChild(ce('div',null,'Reincarnation '+p.reinc+', Lineage level '+p.level+(p.challenge ? ', '+p.challenge : '')));
+      body.appendChild(blk);
+    });
+    more.classList.add('open'); document.getElementById('moreclose').focus();
+  }
+  function upgMercCosts(it, coins){      // the window of the Mercenary Upgrade: the Faction Coins each of the 16 takes, a section for each tier of upgrades (it.mu = {tiers: [{t, rows: [{k, own, dragon, astral}]}], align: [[tier, cost]]})
+    var more=document.getElementById('more'), body=document.getElementById('morebody'); document.getElementById('moretitle').textContent=it.n+' Faction Coin costs'; body.textContent='';
+    body.appendChild(ce('div','more','What each Mercenary Upgrade takes for the upgrade you buy with it. An upgrade of a faction with two coins (Titan, Druid, Faceless, Archon, Djinn and Makers) takes this amount of each of the two; a Dragon upgrade takes it of both '+coins[1][9]+' and '+coins[1][10]+' Coins.'));
+    it.mu.tiers.forEach(function(tr){
+      var blk=ce('div','bonus'), tab=ce('table','mutab'), hd=ce('tr');
+      blk.appendChild(ce('b',null,'Tier '+tr.t+' upgrades'));
+      ['Mercenary Upgrade','Faction upgrade','Dragon upgrade','Astral upgrade'].forEach(function(h){ hd.appendChild(ce('th',null,h)); }); tab.appendChild(hd);
+      tr.rows.forEach(function(r){ var row=ce('tr'); [r.k,cnum(r.own),cnum(r.dragon),cnum(r.astral)].forEach(function(v){ row.appendChild(ce('td',null,String(v))); }); tab.appendChild(row); });
+      blk.appendChild(tab);
+      if(tr.t===4 && it.mu.align) blk.appendChild(ce('div','more','Before the Mercenary Duel, Mercenary Upgrade 13 is the Mercenary Alignment Upgrade instead: it buys an upgrade of tier 1, 2 or 3 of a Good or Evil faction (your alignment), for '+it.mu.align.map(function(a){ return cnum(a[1]); }).join(', ').replace(/, ([^,]*)$/,' or $1')+' Faction Coins.'));
       body.appendChild(blk);
     });
     more.classList.add('open'); document.getElementById('moreclose').focus();
@@ -379,6 +394,7 @@
     if(plain) return b;
     var group = it.cb ? ['Legacy Combos',it.cb] : it.bl ? ['Bloodlines',it.bl] : it.lg ? ['Lineages',it.lg] : it.st ? ['Artifact Sets',it.st] : null;
     if(it.lp) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); upgPerks(it,asc,null,coins); });
+    else if(it.mu) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); upgMercCosts(it,coins); });
     else if(group) b.addEventListener('click',function(e){ e.stopPropagation(); hide(); openUpgGroup(group[0], group[1], asc, coins); });
     return b;
   }

@@ -393,3 +393,44 @@ def facility_check(verbose=False):
         if verbose and not ok: print('   differs:', b, a, p, c, want_c, [x for x in f if x], d[:60].replace(chr(10), ' '))
         n += 1; bad += 0 if ok else 1
     return n, bad
+
+
+# ---- the Mercenary Upgrades: the Faction Coins each of the 16 costs (the class's static cost method, run in the engine) ---------------------------------------
+def merc_upgrade():
+    """{'text': the game's description of Mercenary Upgrade 1, 'icon': its icon name, 'tiers': [{'t': tier, 'rows': [{'k': the upgrade's number, 'own': Faction Coins of the bought upgrade's own faction,
+    'dragon': of each of the two coins of a Dragon upgrade, 'astral': of each of the two coins of an astral upgrade}]}], 'align': [(tier, cost)] (Mercenary Upgrade 13 before the Mercenary Duel, the Alignment Upgrade)}.
+    The method gives, for the upgrade bought (its faction and its place in the faction) and a coin, the amount of that coin: every kind of faction must cost the same amount of each coin it asks for."""
+    import json, quickjs
+    names = json.load(open(os.path.join(ROOT, 'data', 'derived/engine_names.json'), encoding='utf8'))['names']
+    J = lambda t: names[t]
+    ctx = quickjs.Context()
+    ctx.eval(open(os.path.join(ROOT, 'data', 'derived/engine.js'), encoding='utf8').read()); ctx.eval('__boot()')
+    prog = """(function () {
+  var MU = __CLS, out = { rows: [], align: [] };
+  function ask(k, f, idx) { MU.__SLOT = k; var tgt = { __IDX: idx, __FAC: f }, row = [];
+    for (var c = 0; c <= 15; c++) { var v = Math.round(MU.__COST(tgt, c)); if (v) row.push([c, v]); } return row; }
+  for (var k = 1; k <= 16; k++) { var t = Math.floor((k + 3) / 4), per = {};
+    for (var f = 0; f <= 15; f++) { if (f == 11) continue; per[f] = [];
+      for (var i = 3 * t - 2; i <= 3 * t; i++) per[f].push(ask(k, f, i)); }
+    out.rows.push({ k: k, t: t, per: per }); }
+  for (var u = 1; u <= 3; u++) out.align.push([u, ask(13, 0, 3 * u - 2)]);
+  var o = new MU(1); out.text = o.__DESC(); out.icon = o.__ICON; return JSON.stringify(out); })()"""
+    for k, v in (('__CLS', J('§;=§')), ('__SLOT', J('§+!Q§')), ('__IDX', J('§["-§')), ('__FAC', J('§-!^§')), ('__COST', J('§6e§')), ('__DESC', J('§@"§')), ('__ICON', J('§^!#§'))):
+        prog = prog.replace(k, v)
+    res = json.loads(ctx.eval(prog))
+    own_coins = {0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [2, 3], 7: [1, 5], 8: [0, 4], 9: [9], 10: [10], 12: [9, 10], 13: [2, 4], 14: [0, 5], 15: [1, 3]}
+    tiers = {}
+    for r in res['rows']:
+        amounts = {}
+        for f, three in r['per'].items():
+            f = int(f)
+            assert all(x == three[0] for x in three), ('the cost depends on the place in the faction', r['k'], f)
+            assert [c for c, _ in three[0]] == own_coins[f], ('the coins a faction asks for', r['k'], f, three[0])
+            assert len({v for _, v in three[0]}) == 1, ('two coins, two amounts', r['k'], f)
+            amounts[f] = three[0][0][1]
+        assert len({amounts[f] for f in amounts if f <= 10}) == 1, ('the ordinary factions cost different amounts', r['k'], amounts)
+        assert len({amounts[f] for f in (13, 14, 15)}) == 1
+        tiers.setdefault(r['t'], []).append({'k': r['k'], 'own': amounts[0], 'dragon': amounts[12], 'astral': amounts[13]})
+    align = [(u, row[0][1]) for u, row in res['align']]
+    assert all(len(row) == 1 for _, row in res['align'])
+    return {'text': res['text'], 'icon': res['icon'], 'tiers': [{'t': t, 'rows': rows} for t, rows in sorted(tiers.items())], 'align': align}

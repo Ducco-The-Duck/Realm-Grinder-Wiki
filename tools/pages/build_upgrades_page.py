@@ -113,6 +113,7 @@ def item(u):
         'm': [{'t': b['text'], 's': b['s'], 'f': [{'l': f['latex'], 'v': f['vars']} for f in b['formulas']]}
               for b in u['more']] if u.get('more') else None,
         'mn': u.get('more_note'),
+        **({'mu': u['mu']} if u.get('mu') else {}),
         **({'c': u['_cost']} if '_cost' in u else {}),
         **({'cb': [dict(item({'name': c['name'], 'icon': c['icon'], 'description': [dict(q, s=q.get('s')) for q in c['description']], 'sources': [], 'requirements': [],
                                 'conditions': [], 'asc_min': 4, 'asc_max': None, **({'_cost': c['_cost']} if '_cost' in c else {})}), sub=c['note']) for c in u['combos']]} if u.get('combos') else {}),
